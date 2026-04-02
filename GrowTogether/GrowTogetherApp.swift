@@ -1,32 +1,18 @@
-//
-//  GrowTogetherApp.swift
-//  GrowTogether
-//
-//  Created by Yuet shan Lo on 2/4/2026.
-//
-
 import SwiftUI
-import SwiftData
 
 @main
-struct GrowTogetherApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+struct GrowGuideApp: App {
+    @StateObject private var viewModel = AppViewModel()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if viewModel.isOnboarded {
+                ContentView()
+                    .environmentObject(viewModel)
+            } else {
+                OnboardingView()
+                    .environmentObject(viewModel)
+            }
         }
-        .modelContainer(sharedModelContainer)
     }
 }

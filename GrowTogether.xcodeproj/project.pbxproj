@@ -30,11 +30,6 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8EC95A9A2F7EA54A00590FC0 /* GrowTogether */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = GrowTogether;
-			sourceTree = "<group>";
-		};
 		8EC95AAA2F7EA54C00590FC0 /* GrowTogetherTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = GrowTogetherTests;
@@ -43,6 +38,11 @@
 		8EC95AB42F7EA54C00590FC0 /* GrowTogetherUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = GrowTogetherUITests;
+			sourceTree = "<group>";
+		};
+		8EC95ADC2F7EA76600590FC0 /* GrowTogether */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GrowTogether;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -75,7 +75,8 @@
 		8EC95A8F2F7EA54A00590FC0 = {
 			isa = PBXGroup;
 			children = (
-				8EC95A9A2F7EA54A00590FC0 /* GrowTogether */,
+				8EC95ADC2F7EA76600590FC0 /* GrowTogether */,
+				8EC95AC42F7EA6FE00590FC0 /* New Group */,
 				8EC95AAA2F7EA54C00590FC0 /* GrowTogetherTests */,
 				8EC95AB42F7EA54C00590FC0 /* GrowTogetherUITests */,
 				8EC95A992F7EA54A00590FC0 /* Products */,
@@ -90,6 +91,13 @@
 				8EC95AB12F7EA54C00590FC0 /* GrowTogetherUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8EC95AC42F7EA6FE00590FC0 /* New Group */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "New Group";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -108,7 +116,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				8EC95A9A2F7EA54A00590FC0 /* GrowTogether */,
+				8EC95ADC2F7EA76600590FC0 /* GrowTogether */,
 			);
 			name = GrowTogether;
 			packageProductDependencies = (
