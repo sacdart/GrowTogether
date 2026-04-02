@@ -76,7 +76,7 @@ struct InsightsView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                ForEach(Array(store.sessions.prefix(5))) { session in
+                ForEach(Array(store.sessions.prefix(5)), id: \.id) { session in
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(session.videoTitle)
@@ -96,11 +96,11 @@ struct InsightsView: View {
                         VStack(alignment: .trailing, spacing: 4) {
                             Text("\(session.durationMinutes) min")
                                 .font(.headline)
-                                .foregroundStyle(.growInk)
+                                .foregroundStyle(Color.growInk)
 
                             Text(session.endedSmoothly ? "Smooth end" : "Quick end")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(session.endedSmoothly ? .growPrimary : .orange)
+                                .foregroundStyle(session.endedSmoothly ? Color.growPrimary : Color.orange)
                         }
                     }
                     .padding(.vertical, 4)

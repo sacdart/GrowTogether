@@ -1,178 +1,239 @@
 import SwiftUI
 
 struct HomeView: View {
-    @EnvironmentObject var vm: AppViewModel
-    @State private var showModeSheet = false
-
-    var greeting: String {
-        switch Calendar.current.component(.hour, from: Date()) {
-        case 5..<12:  return "Good morning"
-        case 12..<17: return "Good afternoon"
-        case 17..<21: return "Good evening"
-        default:      return "Good night"
-        }
-    }
+    @Environment(AppStore.self) private var store
+    @State private var selectedMode: ParentSupportMode = .lightTouch
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(alignment: .leading, spacing: 20) {
+                    heroCard
 
-                    // Hero card
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("\(greeting)! 👋")
-                            .font(.subheadline).foregroundColor(.white.opacity(0.85))
-                        Text("Ready to watch with \(vm.childProfile.name)?")
-                            .font(.title2.bold()).foregroundColor(.white)
-                        Text("Age \(vm.childProfile.age) · \(vm.childProfile.homeLanguage)")
-                            .font(.caption).foregroundColor(.white.opacity(0.7))
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(20)
-                    .background(LinearGradient(colors: [.teal, .teal.opacity(0.65)],
-                                               startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .cornerRadius(20)
-                    .padding(.horizontal)
-
-                    // Stats
                     HStack(spacing: 12) {
-                        StatCard(icon: "clock.fill",       value: "\(vm.weeklyMinutes)", label: "Min This Week", color: .orange)
-                        StatCard(icon: "play.circle.fill", value: "\(vm.sessions.count)", label: "Sessions",     color: .teal)
-                    }.padding(.horizontal)
+                        MetricCard(
+                            title: "Minutes this week",
+                            value: "\(store.weeklyDigest.totalMinutes)",
+                            detail: "Guided use, not passive autoplay.",
+                            systemImage: "clock.fill",
+                            tint: .growSun
+                        )
 
-                    // Start session CTA
-                    Button { showModeSheet = true } label: {
-                        HStack {
-                            Image(systemName: "sparkles.tv.fill")
-                                .font(.title2).foregroundColor(.teal)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Start a Session").font(.headline).foregroundColor(.primary)
-                                Text("Choose how involved you'll be").font(.caption).foregroundColor(.secondary)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").foregroundColor(.secondary)
-                        }
-                        .padding()
-                        .background(Color.white)
-                        .cornerRadius(16)
-                        .shadow(color: .black.opacity(0.06), radius: 6, y: 3)
-                        .padding(.horizontal)
+                        MetricCard(
+                            title: "Smooth endings",
+                            value: "\(store.weeklyDigest.smoothEndings)",
+                            detail: "Sessions that ended with a clear transition.",
+                            systemImage: "checkmark.circle.fill",
+                            tint: .growPrimary
+                        )
                     }
 
-                    // Today's picks
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Today's Picks for \(vm.childProfile.name)")
-                            .font(.headline).padding(.horizontal)
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 14) {
-                                ForEach(vm.filteredRecommendations.prefix(4)) { video in
-                                    VideoCard(video: video)
-                                }
-                            }.padding(.horizontal)
-                        }
-                    }
-
-                    // Developmental tip
-                    HStack(alignment: .top, spacing: 14) {
-                        Image(systemName: "lightbulb.fill")
-                            .font(.title2).foregroundColor(.orange)
-                            .padding(10)
-                            .background(Color.orange.opacity(0.12))
-                            .clipShape(Circle())
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Tip for Age \(vm.childProfile.age)")
-                                .font(.subheadline.weight(.semibold))
-                            Text(tipForAge(vm.childProfile.age))
-                                .font(.caption).foregroundColor(.secondary)
-                        }
-                    }
-                    .padding()
-                    .background(Color.white)
-                    .cornerRadius(16)
-                    .padding(.horizontal)
-                    .padding(.bottom, 16)
+                    momentSection
+                    intelligenceCard
+                    modeSection
+                    recommendationsSection
+                    coachCard
                 }
-                .padding(.top)
+                .padding(20)
             }
-            .background(Color(.sRGB, white: 0.95, opacity: 1))
-            .navigationTitle("GrowGuide")
-        }
-        .sheet(isPresented: $showModeSheet) {
-            ParentModeSheet().environmentObject(vm)
-                .presentationDetents([.medium])
+            .background(Color.growPaper.ignoresSafeArea())
+            .navigationTitle("Home")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        Task {
+                            await store.refreshRecommendations()
+                        }
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                    }
+                }
+            }
+            .refreshable {
+                await store.refreshRecommendations()
+            }
         }
     }
 
-    func tipForAge(_ age: Int) -> String {
-        switch age {
-        case 2...3: return "Short videos (3–5 min) work best. Use your voice or a simple icon to signal screen time is ending."
-        case 4...5: return "Ask what their favourite part was after the video — this builds language and comprehension."
-        default:    return "Encourage your child to predict what happens next. It builds narrative thinking and imagination."
-        }
-    }
-}
+    private var heroCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(greeting)
+                .font(.headline)
+                .foregroundStyle(.white.opacity(0.88))
 
-struct StatCard: View {
-    let icon: String; let value: String; let label: String; let color: Color
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Image(systemName: icon).foregroundColor(color).font(.title2)
-            Text(value).font(.title.bold())
-            Text(label).font(.caption).foregroundColor(.secondary)
+            Text(store.homeHeadline)
+                .font(.system(size: 30, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
+
+            if let profile = store.profile {
+                Text("\(profile.name), age \(profile.age) • \(store.selectedMoment.title)")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.92))
+
+                Text("Small guided choices, no autoplay, and a planned transition out of every session.")
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.84))
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(Color.white)
-        .cornerRadius(16)
-        .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
+        .padding(22)
+        .background(LinearGradient.growHero)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
-}
 
-struct ParentModeSheet: View {
-    @EnvironmentObject var vm: AppViewModel
-    @Environment(\.dismiss) private var dismiss
+    private var momentSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Today's context")
+                .font(.title3.bold())
 
-    var body: some View {
-        VStack(spacing: 16) {
-            Text("How available are you?").font(.title2.bold()).padding(.top, 24)
-            ForEach(ViewingSession.ParentMode.allCases, id: \.self) { mode in
-                Button { vm.startSession(mode: mode); dismiss() } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: modeIcon(mode))
-                            .font(.title2).foregroundColor(modeColor(mode))
-                            .frame(width: 44, height: 44)
-                            .background(modeColor(mode).opacity(0.12))
-                            .clipShape(Circle())
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(mode.rawValue).font(.headline).foregroundColor(.primary)
-                            Text(modeDesc(mode)).font(.caption).foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right").foregroundColor(.secondary)
+            Text(store.selectedMoment.summary)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
+                ForEach(store.displayedMoments) { moment in
+                    ChoicePill(
+                        title: moment.title,
+                        systemImage: moment.systemImage,
+                        isSelected: store.selectedMoment == moment,
+                        tint: moment.tint
+                    ) {
+                        store.selectMoment(moment)
                     }
-                    .padding()
-                    .background(Color.white)
-                    .cornerRadius(14)
-                    .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
                 }
             }
-            Spacer()
         }
-        .padding(.horizontal, 20)
-        .background(Color(.sRGB, white: 0.95, opacity: 1))
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 
-    func modeIcon(_ m: ViewingSession.ParentMode) -> String {
-        switch m { case .fullCoViewing: return "person.2.fill"; case .lightTouch: return "hand.point.right.fill"; case .guided: return "figure.stand" }
+    private var intelligenceCard: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: store.aiAvailability.isAvailable ? "sparkles.rectangle.stack.fill" : "shield.lefthalf.filled")
+                .font(.title2)
+                .foregroundStyle(store.aiAvailability.isAvailable ? Color.growPrimary : Color.indigo)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(store.aiAvailability.isAvailable ? "Apple Intelligence is active" : "Built-in guidance fallback")
+                    .font(.headline)
+                    .foregroundStyle(Color.growInk)
+
+                Text(store.aiAvailability.message)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
-    func modeColor(_ m: ViewingSession.ParentMode) -> Color {
-        switch m { case .fullCoViewing: return .teal; case .lightTouch: return .orange; case .guided: return .purple }
+
+    private var modeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("How available are you right now?")
+                .font(.title3.bold())
+
+            ForEach(ParentSupportMode.allCases) { mode in
+                Button {
+                    selectedMode = mode
+                } label: {
+                    HStack(alignment: .top, spacing: 14) {
+                        Image(systemName: mode.systemImage)
+                            .font(.title3)
+                            .foregroundStyle(mode.tint)
+                            .frame(width: 42, height: 42)
+                            .background(mode.tint.opacity(0.14))
+                            .clipShape(Circle())
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(mode.title)
+                                .font(.headline)
+                                .foregroundStyle(Color.growInk)
+
+                            Text(mode.shortDescription)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+
+                        Spacer()
+
+                        Image(systemName: selectedMode == mode ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(selectedMode == mode ? mode.tint : .secondary)
+                            .font(.title3)
+                    }
+                    .padding(16)
+                    .background(selectedMode == mode ? mode.tint.opacity(0.12) : Color.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
-    func modeDesc(_ m: ViewingSession.ParentMode) -> String {
-        switch m {
-        case .fullCoViewing: return "Watch together with live prompts"
-        case .lightTouch: return "Nearby but busy — one tip before & after"
-        case .guided: return "Child watches safely with end warnings"
+
+    private var recommendationsSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Guided picks")
+                    .font(.title3.bold())
+
+                if store.isRefreshingRecommendations {
+                    ProgressView()
+                        .controlSize(.small)
+                }
+            }
+
+            if store.topRecommendations.isEmpty {
+                Text("We are preparing the first set of child-safe recommendations.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(store.topRecommendations) { card in
+                    RecommendationTile(
+                        card: card,
+                        actionTitle: "Start with this pick",
+                        action: {
+                            store.startSession(mode: selectedMode, recommendation: card)
+                        },
+                        secondaryActionTitle: "Browse library",
+                        secondaryAction: {
+                            store.activeTab = .library
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    private var coachCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Parent coaching tip")
+                .font(.headline)
+
+            Text(store.coachTip)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            if let lastUpdatedAt = store.lastUpdatedAt {
+                Text("Updated \(lastUpdatedAt.formatted(date: .omitted, time: .shortened))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private var greeting: String {
+        switch Calendar.current.component(.hour, from: Date()) {
+        case 5..<12: "Good morning"
+        case 12..<17: "Good afternoon"
+        case 17..<22: "Good evening"
+        default: "Good night"
         }
     }
 }

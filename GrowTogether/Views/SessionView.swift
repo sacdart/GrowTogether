@@ -64,7 +64,7 @@ private struct EmptySessionCard: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(mode.title)
                                 .font(.headline)
-                                .foregroundStyle(.growInk)
+                                .foregroundStyle(Color.growInk)
 
                             Text(mode.shortDescription)
                                 .font(.subheadline)
@@ -106,7 +106,7 @@ private struct ActiveSessionCard: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .background(session.moment.tint.opacity(0.16))
-                    .foregroundStyle(.growInk)
+                    .foregroundStyle(Color.growInk)
                     .clipShape(Capsule())
             }
 
@@ -144,7 +144,7 @@ private struct ActiveSessionCard: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(card.video.title)
                                 .font(.headline)
-                                .foregroundStyle(.growInk)
+                                .foregroundStyle(Color.growInk)
 
                             Text(card.support.reason)
                                 .font(.subheadline)
@@ -197,7 +197,7 @@ private struct ActiveSessionCard: View {
 
             Text(recommendation.support.reason)
                 .font(.title3.bold())
-                .foregroundStyle(.growInk)
+                .foregroundStyle(Color.growInk)
 
             VStack(alignment: .leading, spacing: 10) {
                 SupportBlock(title: "During the video", text: recommendation.support.coViewPrompt, icon: "bubble.left.and.bubble.right.fill", tint: .growPrimary)
@@ -215,7 +215,7 @@ private struct ActiveSessionCard: View {
 
                     Text("\(countdownSeconds)")
                         .font(.system(size: 48, weight: .bold, design: .rounded))
-                        .foregroundStyle(.growPrimary)
+                        .foregroundStyle(Color.growPrimary)
 
                     ProgressView(value: Double(8 - countdownSeconds), total: 8)
                         .tint(.growPrimary)
@@ -265,7 +265,7 @@ private struct SupportBlock: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.headline)
-                    .foregroundStyle(.growInk)
+                    .foregroundStyle(Color.growInk)
 
                 Text(text)
                     .font(.subheadline)
@@ -310,7 +310,7 @@ private struct SessionCompletionCard: View {
             if summary.usedAIGuidance {
                 Label("Apple Intelligence personalized this support on device.", systemImage: "sparkles")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.growPrimary)
+                    .foregroundStyle(Color.growPrimary)
             }
 
             Text(summary.endedSmoothly ? "You ended with a planned transition cue." : "This session ended quickly. The next one can use the countdown flow for a softer landing.")

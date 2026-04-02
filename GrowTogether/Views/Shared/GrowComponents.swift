@@ -48,11 +48,11 @@ struct MetricCard: View {
 
             Text(value)
                 .font(.system(size: 28, weight: .bold, design: .rounded))
-                .foregroundStyle(.growInk)
+                .foregroundStyle(Color.growInk)
 
             Text(title)
                 .font(.headline)
-                .foregroundStyle(.growInk)
+                .foregroundStyle(Color.growInk)
 
             Text(detail)
                 .font(.caption)
@@ -90,7 +90,7 @@ struct RecommendationTile: View {
                     HStack {
                         Text(card.video.title)
                             .font(.headline)
-                            .foregroundStyle(.growInk)
+                            .foregroundStyle(Color.growInk)
 
                         if card.isAIGenerated {
                             Label("AI", systemImage: "sparkles")
@@ -119,7 +119,7 @@ struct RecommendationTile: View {
 
             Text(card.support.reason)
                 .font(.subheadline)
-                .foregroundStyle(.growInk)
+                .foregroundStyle(Color.growInk)
 
             SupportLine(icon: "bubble.left.and.bubble.right.fill", title: "Co-view", text: card.support.coViewPrompt, tint: .growPrimary)
 
@@ -191,7 +191,7 @@ private struct SupportLine: View {
 
                 Text(text)
                     .font(.subheadline)
-                    .foregroundStyle(.growInk)
+                    .foregroundStyle(Color.growInk)
             }
         }
     }

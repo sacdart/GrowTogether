@@ -29,7 +29,7 @@ struct SettingsView: View {
 
             Text("\(profile.name), age \(profile.age)")
                 .font(.headline)
-                .foregroundStyle(.growInk)
+                .foregroundStyle(Color.growInk)
 
             Text("Home language: \(profile.homeLanguage)")
                 .font(.subheadline)
@@ -80,7 +80,7 @@ struct SettingsView: View {
             ], id: \.self) { item in
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "checkmark.shield.fill")
-                        .foregroundStyle(.growPrimary)
+                        .foregroundStyle(Color.growPrimary)
 
                     Text(item)
                         .font(.subheadline)

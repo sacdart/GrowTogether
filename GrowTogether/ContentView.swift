@@ -1,30 +1,52 @@
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject var vm: AppViewModel
+    @Environment(AppStore.self) private var store
 
     var body: some View {
-        TabView(selection: $vm.activeTab) {
+        Group {
+            if store.profile == nil {
+                OnboardingView()
+            } else {
+                AppShellView()
+            }
+        }
+        .animation(.snappy, value: store.profile != nil)
+    }
+}
+
+private struct AppShellView: View {
+    @Environment(AppStore.self) private var store
+
+    private var activeTab: Binding<AppTab> {
+        Binding(
+            get: { store.activeTab },
+            set: { store.activeTab = $0 }
+        )
+    }
+
+    var body: some View {
+        TabView(selection: activeTab) {
             HomeView()
                 .tabItem { Label("Home", systemImage: "house.fill") }
                 .tag(AppTab.home)
 
-            DiscoverView()
-                .tabItem { Label("Discover", systemImage: "play.rectangle.fill") }
-                .tag(AppTab.discover)
+            LibraryView()
+                .tabItem { Label("Library", systemImage: "books.vertical.fill") }
+                .tag(AppTab.library)
 
             SessionView()
-                .tabItem { Label("Watch", systemImage: "sparkles.tv.fill") }
+                .tabItem { Label("Session", systemImage: "play.rectangle.on.rectangle.fill") }
                 .tag(AppTab.session)
 
-            ProgressView()
-                .tabItem { Label("Progress", systemImage: "chart.bar.fill") }
-                .tag(AppTab.progress)
+            InsightsView()
+                .tabItem { Label("Insights", systemImage: "chart.bar.xaxis") }
+                .tag(AppTab.insights)
 
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
                 .tag(AppTab.settings)
         }
-        .tint(.teal)
+        .tint(.growPrimary)
     }
 }

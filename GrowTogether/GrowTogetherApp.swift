@@ -1,18 +1,16 @@
 import SwiftUI
 
 @main
-struct GrowGuideApp: App {
-    @StateObject private var viewModel = AppViewModel()
+struct GrowTogetherApp: App {
+    @State private var store = AppStore()
 
     var body: some Scene {
         WindowGroup {
-            if viewModel.isOnboarded {
-                ContentView()
-                    .environmentObject(viewModel)
-            } else {
-                OnboardingView()
-                    .environmentObject(viewModel)
-            }
+            ContentView()
+                .environment(store)
+                .task {
+                    await store.bootstrap()
+                }
         }
     }
 }

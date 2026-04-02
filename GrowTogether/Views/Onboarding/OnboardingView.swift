@@ -27,7 +27,6 @@ struct OnboardingView: View {
                 .padding(20)
             }
             .background(Color.growPaper.ignoresSafeArea())
-            .navigationBarHidden(true)
         }
     }
 
@@ -71,7 +70,7 @@ struct OnboardingView: View {
 
                     Text("\(age)")
                         .font(.headline)
-                        .foregroundStyle(.growPrimary)
+                        .foregroundStyle(Color.growPrimary)
                 }
 
                 Stepper("Adjust age", value: $age, in: 2...6)
@@ -148,6 +147,8 @@ struct OnboardingView: View {
                 .font(.title3.bold())
 
             ForEach(ScreenHabit.allCases) { habit in
+                let isSelected = screenHabit == habit
+
                 Button {
                     screenHabit = habit
                 } label: {
@@ -155,7 +156,7 @@ struct OnboardingView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(habit.title)
                                 .font(.headline)
-                                .foregroundStyle(.growInk)
+                                .foregroundStyle(Color.growInk)
 
                             Text(habit == .light ? "Best for quick top-ups." : habit == .moderate ? "Balanced routine with room for guided support." : "Helpful to keep transitions extra predictable.")
                                 .font(.caption)
@@ -164,12 +165,12 @@ struct OnboardingView: View {
 
                         Spacer()
 
-                        Image(systemName: screenHabit == habit ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(screenHabit == habit ? .growPrimary : .secondary)
+                        Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(isSelected ? Color.growPrimary : Color.secondary)
                             .font(.title3)
                     }
                     .padding(16)
-                    .background(screenHabit == habit ? Color.growPrimarySoft : Color.white)
+                    .background(isSelected ? Color.growPrimarySoft : Color.white)
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
                 .buttonStyle(.plain)
