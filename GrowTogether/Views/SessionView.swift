@@ -68,7 +68,7 @@ struct VideoPickerView: View {
                             Spacer()
                         }
                         .padding()
-                        .background(Color(.systemBackground))
+                        .background(Color.white)
                         .cornerRadius(14)
                         .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
                         .padding(.horizontal)
@@ -76,7 +76,7 @@ struct VideoPickerView: View {
                 }
             }.padding(.vertical)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color(.sRGB, white: 0.95, opacity: 1))
     }
 }
 
@@ -150,7 +150,7 @@ struct ActiveSessionView: View {
                             Label("End Session Now", systemImage: "xmark.circle")
                                 .frame(maxWidth: .infinity)
                                 .padding()
-                                .background(Color(.systemGray5))
+                                .background(Color.gray.opacity(0.15))
                                 .foregroundColor(.primary)
                                 .cornerRadius(14)
                         }
@@ -158,7 +158,7 @@ struct ActiveSessionView: View {
                 }
             }.padding(.vertical)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color(.sRGB, white: 0.95, opacity: 1))
     }
 }
 
@@ -202,14 +202,13 @@ struct CountdownView: View {
             Text("\(seconds)")
                 .font(.system(size: 72, weight: .bold, design: .rounded))
                 .foregroundColor(.teal)
-                .contentTransition(.numericText())
             Text("Screen time ending…").foregroundColor(.secondary)
-            ProgressView(value: Double(10 - seconds), total: 10)
-                .tint(.teal)
+            ProgressView()
+                .progressViewStyle(.linear)
                 .padding(.horizontal, 40)
         }
         .padding(24)
-        .background(Color(.systemBackground))
+        .background(Color.white)
         .cornerRadius(20)
         .shadow(color: .black.opacity(0.06), radius: 8)
         .padding(.horizontal)
