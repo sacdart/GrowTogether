@@ -28,17 +28,17 @@ struct DiscoverView: View {
                         }
                     }.padding(.horizontal).padding(.vertical, 12)
                 }
-                .background(Color(.systemBackground))
+                .background(Color.white)
 
                 // Video List
                 List(filtered) { video in
                     VideoListRow(video: video)
                         .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                         .listRowSeparator(.hidden)
-                        .listRowBackground(Color(.systemGroupedBackground))
+                        .listRowBackground(Color(.sRGB, white: 0.95, opacity: 1))
                 }
                 .listStyle(.plain)
-                .background(Color(.systemGroupedBackground))
+                .background(Color(.sRGB, white: 0.95, opacity: 1))
             }
             .navigationTitle("Discover")
         }
@@ -52,7 +52,7 @@ struct FilterChip: View {
             Text(label)
                 .font(.caption.weight(.medium))
                 .padding(.horizontal, 14).padding(.vertical, 7)
-                .background(isSelected ? Color.teal : Color(.systemGray5))
+                .background(isSelected ? Color.teal : Color.gray.opacity(0.15))
                 .foregroundColor(isSelected ? .white : .primary)
                 .clipShape(Capsule())
         }
@@ -112,7 +112,7 @@ struct VideoListRow: View {
             }
         }
         .padding()
-        .background(Color(.systemBackground))
+        .background(Color.white)
         .cornerRadius(16)
         .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
     }
