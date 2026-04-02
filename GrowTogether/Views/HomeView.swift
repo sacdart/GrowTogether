@@ -53,7 +53,7 @@ struct HomeView: View {
                             Image(systemName: "chevron.right").foregroundColor(.secondary)
                         }
                         .padding()
-                        .background(Color(.systemBackground))
+                        .background(Color.white)
                         .cornerRadius(16)
                         .shadow(color: .black.opacity(0.06), radius: 6, y: 3)
                         .padding(.horizontal)
@@ -87,14 +87,14 @@ struct HomeView: View {
                         }
                     }
                     .padding()
-                    .background(Color(.systemBackground))
+                    .background(Color.white)
                     .cornerRadius(16)
                     .padding(.horizontal)
                     .padding(.bottom, 16)
                 }
                 .padding(.top)
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Color(.sRGB, white: 0.95, opacity: 1))
             .navigationTitle("GrowGuide")
         }
         .sheet(isPresented: $showModeSheet) {
@@ -122,7 +122,7 @@ struct StatCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(Color(.systemBackground))
+        .background(Color.white)
         .cornerRadius(16)
         .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
     }
@@ -151,7 +151,7 @@ struct ParentModeSheet: View {
                         Image(systemName: "chevron.right").foregroundColor(.secondary)
                     }
                     .padding()
-                    .background(Color(.systemBackground))
+                    .background(Color.white)
                     .cornerRadius(14)
                     .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
                 }
@@ -159,7 +159,7 @@ struct ParentModeSheet: View {
             Spacer()
         }
         .padding(.horizontal, 20)
-        .background(Color(.systemGroupedBackground))
+        .background(Color(.sRGB, white: 0.95, opacity: 1))
     }
 
     func modeIcon(_ m: ViewingSession.ParentMode) -> String {
