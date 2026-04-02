@@ -1,259 +1,337 @@
 import SwiftUI
 
 struct SessionView: View {
-    @EnvironmentObject var vm: AppViewModel
+    @Environment(AppStore.self) private var store
 
     var body: some View {
-        NavigationView {
-            Group {
-                if vm.sessionEnded {
-                    SessionCompleteView()
-                } else if let video = vm.currentVideo {
-                    ActiveSessionView(video: video)
-                } else if vm.currentSession != nil {
-                    VideoPickerView()
-                } else {
-                    NoSessionView()
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    if let summary = store.completionSummary {
+                        SessionCompletionCard(summary: summary)
+                    } else if let session = store.currentSession {
+                        ActiveSessionCard(session: session)
+                    } else {
+                        EmptySessionCard()
+                    }
                 }
+                .padding(20)
             }
-            .navigationTitle("Watch")
+            .background(Color.growPaper.ignoresSafeArea())
+            .navigationTitle("Session")
         }
     }
 }
 
-struct NoSessionView: View {
-    @EnvironmentObject var vm: AppViewModel
+private struct EmptySessionCard: View {
+    @Environment(AppStore.self) private var store
+
     var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "sparkles.tv")
-                .font(.system(size: 64)).foregroundColor(.teal.opacity(0.6))
-            Text("No session yet").font(.title2.bold())
-            Text("Go to Home to start a session.").foregroundColor(.secondary)
-            Button("Go to Home") { vm.activeTab = .home }
-                .buttonStyle(.borderedProminent).tint(.teal)
-        }
-    }
-}
+        VStack(alignment: .leading, spacing: 18) {
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .fill(LinearGradient.growHero)
+                .frame(height: 220)
+                .overlay(
+                    VStack(spacing: 14) {
+                        Image(systemName: "play.rectangle.on.rectangle.fill")
+                            .font(.system(size: 52, weight: .semibold))
+                            .foregroundStyle(.white)
 
-struct VideoPickerView: View {
-    @EnvironmentObject var vm: AppViewModel
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Choose a video for \(vm.childProfile.name)")
-                    .font(.headline).padding(.horizontal)
+                        Text("Start a guided session")
+                            .font(.system(size: 28, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
 
-                // Parent mode badge
-                HStack {
-                    Image(systemName: "info.circle")
-                    Text("Mode: \(vm.parentMode.rawValue)")
-                }
-                .font(.caption).foregroundColor(.secondary)
-                .padding(.horizontal)
-
-                ForEach(vm.filteredRecommendations) { video in
-                    Button { vm.selectVideo(video) } label: {
-                        HStack(spacing: 14) {
-                            RoundedRectangle(cornerRadius: 10)
-                                .fill(Color.teal.opacity(0.15))
-                                .frame(width: 56, height: 56)
-                                .overlay(Image(systemName: "play.fill").foregroundColor(.teal))
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(video.title).font(.headline).foregroundColor(.primary)
-                                Text(video.developmentalArea.rawValue)
-                                    .font(.caption).foregroundColor(.secondary)
-                                Text("\(video.durationMinutes) min · Age \(video.minAge)–\(video.maxAge)")
-                                    .font(.caption2).foregroundColor(.secondary)
-                            }
-                            Spacer()
-                        }
-                        .padding()
-                        .background(Color.white)
-                        .cornerRadius(14)
-                        .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
-                        .padding(.horizontal)
+                        Text("Choose how available you are. The child will only see a small set of guided options, never an endless feed.")
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.9))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 20)
                     }
-                }
-            }.padding(.vertical)
-        }
-        .background(Color(.sRGB, white: 0.95, opacity: 1))
-    }
-}
+                )
 
-struct ActiveSessionView: View {
-    @EnvironmentObject var vm: AppViewModel
-    let video: VideoRecommendation
+            ForEach(ParentSupportMode.allCases) { mode in
+                Button {
+                    store.startSession(mode: mode)
+                } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: mode.systemImage)
+                            .font(.title3)
+                            .foregroundStyle(mode.tint)
+                            .frame(width: 42, height: 42)
+                            .background(mode.tint.opacity(0.14))
+                            .clipShape(Circle())
 
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-
-                // Video placeholder player
-                ZStack {
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.black)
-                        .aspectRatio(16/9, contentMode: .fit)
-                    VStack(spacing: 8) {
-                        Image(systemName: "play.circle.fill")
-                            .font(.system(size: 56)).foregroundColor(.white.opacity(0.8))
-                        Text(video.title)
-                            .font(.caption).foregroundColor(.white.opacity(0.6))
-                    }
-                }
-                .padding(.horizontal)
-
-                // Co-view prompt (shown based on mode)
-                if vm.parentMode != .guided {
-                    HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: "bubble.left.and.bubble.right.fill")
-                            .foregroundColor(.teal).font(.title3)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("💬 Co-View Prompt")
-                                .font(.subheadline.weight(.semibold))
-                            Text(video.coViewPrompt)
-                                .font(.body).foregroundColor(.secondary)
+                            Text(mode.title)
+                                .font(.headline)
+                                .foregroundStyle(.growInk)
+
+                            Text(mode.shortDescription)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
                         }
+
+                        Spacer()
+
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(16)
+                    .background(Color.growCard)
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
+private struct ActiveSessionCard: View {
+    let session: ActiveSession
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 10) {
+                Label(session.mode.title, systemImage: session.mode.systemImage)
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(session.mode.tint.opacity(0.14))
+                    .foregroundStyle(session.mode.tint)
+                    .clipShape(Capsule())
+
+                Label(session.moment.title, systemImage: session.moment.systemImage)
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(session.moment.tint.opacity(0.16))
+                    .foregroundStyle(.growInk)
+                    .clipShape(Capsule())
+            }
+
+            if let recommendation = session.selectedRecommendation {
+                playerCard(for: recommendation)
+            } else {
+                choiceCard
+            }
+        }
+    }
+
+    private var choiceCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Pick one of three child-safe choices")
+                .font(.title3.bold())
+
+            Text("This keeps the interface simple and aligned with the blueprint: limited options, no autoplay, and a clear end point.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            ForEach(session.availableChoices) { card in
+                Button {
+                    store.pickRecommendation(card)
+                } label: {
+                    HStack(spacing: 14) {
+                        RoundedRectangle(cornerRadius: 18, style: .continuous)
+                            .fill(card.video.developmentalArea.tint.opacity(0.16))
+                            .frame(width: 68, height: 68)
+                            .overlay(
+                                Image(systemName: "play.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(card.video.developmentalArea.tint)
+                            )
+
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(card.video.title)
+                                .font(.headline)
+                                .foregroundStyle(.growInk)
+
+                            Text(card.support.reason)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(2)
+                        }
+
+                        Spacer()
+
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(16)
+                    .background(Color.growCard)
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .shadow(color: .black.opacity(0.05), radius: 12, y: 8)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func playerCard(for recommendation: VideoRecommendationCard) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [recommendation.video.developmentalArea.tint.opacity(0.9), .growSky],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .overlay(
+                    VStack(spacing: 12) {
+                        Image(systemName: "play.circle.fill")
+                            .font(.system(size: 60))
+                            .foregroundStyle(.white.opacity(0.92))
+
+                        Text(recommendation.video.title)
+                            .font(.title3.bold())
+                            .foregroundStyle(.white)
+
+                        Text("\(recommendation.video.sourceLabel) • \(recommendation.video.durationMinutes) min")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.white.opacity(0.9))
                     }
                     .padding()
-                    .background(Color.teal.opacity(0.08))
-                    .cornerRadius(14)
-                    .padding(.horizontal)
-                }
+                )
 
-                // End warning
-                if vm.showingEndWarning {
-                    EndWarningView(video: video)
-                }
-
-                // Countdown
-                if vm.isCountingDown {
-                    CountdownView(seconds: vm.countdownSeconds)
-                }
-
-                // Controls
-                if !vm.isCountingDown && !vm.showingEndWarning {
-                    VStack(spacing: 12) {
-                        Button {
-                            vm.triggerEndWarning()
-                        } label: {
-                            Label("End After This Video", systemImage: "moon.fill")
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(Color.orange)
-                                .foregroundColor(.white)
-                                .cornerRadius(14)
-                        }
-
-                        Button {
-                            vm.endSession()
-                        } label: {
-                            Label("End Session Now", systemImage: "xmark.circle")
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(Color.gray.opacity(0.15))
-                                .foregroundColor(.primary)
-                                .cornerRadius(14)
-                        }
-                    }.padding(.horizontal)
-                }
-            }.padding(.vertical)
-        }
-        .background(Color(.sRGB, white: 0.95, opacity: 1))
-    }
-}
-
-struct EndWarningView: View {
-    @EnvironmentObject var vm: AppViewModel
-    let video: VideoRecommendation
-
-    var ageBasedMessage: String {
-        if vm.childProfile.age <= 3 {
-            return "🌙 Last one, then bath time!"
-        } else {
-            return "This is your last video. After this, let's choose a game or a book! 📚"
-        }
-    }
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Image(systemName: "moon.zzz.fill")
-                .font(.system(size: 44)).foregroundColor(.indigo)
-            Text("Almost done!")
+            Text(recommendation.support.reason)
                 .font(.title3.bold())
-            Text(ageBasedMessage)
-                .font(.body).foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-            Button("Start Countdown (\(vm.countdownSeconds)s)") {
-                vm.beginCountdown()
+                .foregroundStyle(.growInk)
+
+            VStack(alignment: .leading, spacing: 10) {
+                SupportBlock(title: "During the video", text: recommendation.support.coViewPrompt, icon: "bubble.left.and.bubble.right.fill", tint: .growPrimary)
+                SupportBlock(title: "After the video", text: recommendation.support.followUpActivity, icon: "figure.play", tint: .orange)
             }
-            .buttonStyle(.borderedProminent).tint(.indigo)
+
+            if let countdownSeconds = session.countdownSeconds {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Last video")
+                        .font(.headline)
+
+                    Text(session.transitionMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+
+                    Text("\(countdownSeconds)")
+                        .font(.system(size: 48, weight: .bold, design: .rounded))
+                        .foregroundStyle(.growPrimary)
+
+                    ProgressView(value: Double(8 - countdownSeconds), total: 8)
+                        .tint(.growPrimary)
+                }
+                .padding(18)
+                .background(Color.growCard)
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            } else {
+                HStack(spacing: 12) {
+                    Button("End after this video") {
+                        store.beginEndingFlow()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.growPrimary)
+
+                    Button("End now") {
+                        store.finishSessionImmediately()
+                    }
+                    .buttonStyle(.bordered)
+                }
+
+                Button("Choose a different pick") {
+                    store.reopenChoices()
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+            }
         }
-        .padding(20)
-        .background(Color.indigo.opacity(0.08))
-        .cornerRadius(16)
-        .padding(.horizontal)
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 }
 
-struct CountdownView: View {
-    let seconds: Int
+private struct SupportBlock: View {
+    let title: String
+    let text: String
+    let icon: String
+    let tint: Color
+
     var body: some View {
-        VStack(spacing: 12) {
-            Text("\(seconds)")
-                .font(.system(size: 72, weight: .bold, design: .rounded))
-                .foregroundColor(.teal)
-            Text("Screen time ending…").foregroundColor(.secondary)
-            ProgressView()
-                .progressViewStyle(.linear)
-                .padding(.horizontal, 40)
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: icon)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(tint)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.growInk)
+
+                Text(text)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
         }
-        .padding(24)
-        .background(Color.white)
-        .cornerRadius(20)
-        .shadow(color: .black.opacity(0.06), radius: 8)
-        .padding(.horizontal)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(tint.opacity(0.10))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
-struct SessionCompleteView: View {
-    @EnvironmentObject var vm: AppViewModel
-
-    var lastVideo: VideoRecommendation? {
-        guard let id = vm.sessions.last?.videosWatched.last else { return nil }
-        return vm.recommendations.first { $0.id == id }
-    }
+private struct SessionCompletionCard: View {
+    let summary: CompletedSessionSummary
+    @Environment(AppStore.self) private var store
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                Image(systemName: "star.fill")
-                    .font(.system(size: 64)).foregroundColor(.yellow)
-                    .padding(20).background(Color.yellow.opacity(0.12)).clipShape(Circle())
+        VStack(alignment: .leading, spacing: 18) {
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .fill(LinearGradient.growHero)
+                .frame(height: 200)
+                .overlay(
+                    VStack(spacing: 10) {
+                        Image(systemName: "star.circle.fill")
+                            .font(.system(size: 54))
+                            .foregroundStyle(.white)
 
-                Text("Great session! 🎉")
-                    .font(.title.bold())
+                        Text("Session complete")
+                            .font(.system(size: 30, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
 
-                if let video = lastVideo {
-                    VStack(spacing: 14) {
-                        Text("Follow-Up Activity")
+                        Text(summary.title)
                             .font(.headline)
-                        HStack(alignment: .top, spacing: 10) {
-                            Image(systemName: "figure.play").foregroundColor(.orange).font(.title3)
-                            Text(video.followUpActivity)
-                                .font(.body).foregroundColor(.secondary)
-                        }
-                        .padding()
-                        .background(Color.orange.opacity(0.08))
-                        .cornerRadius(12)
-                    }.padding(.horizontal)
-                }
+                            .foregroundStyle(.white.opacity(0.92))
+                    }
+                )
 
-                Button("Start New Session") {
-                    vm.sessionEnded = false
-                    vm.activeTab = .home
+            SupportBlock(title: "Next real-world step", text: summary.followUpActivity, icon: "figure.and.child.holdinghands", tint: .orange)
+            SupportBlock(title: "Conversation cue", text: summary.coViewPrompt, icon: "bubble.left.fill", tint: .growPrimary)
+
+            if summary.usedAIGuidance {
+                Label("Apple Intelligence personalized this support on device.", systemImage: "sparkles")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.growPrimary)
+            }
+
+            Text(summary.endedSmoothly ? "You ended with a planned transition cue." : "This session ended quickly. The next one can use the countdown flow for a softer landing.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            HStack(spacing: 12) {
+                Button("Back to Home") {
+                    store.returnHomeAfterCompletion()
                 }
-                .buttonStyle(.borderedProminent).tint(.teal)
-            }.padding(.vertical, 40)
+                .buttonStyle(.borderedProminent)
+                .tint(.growPrimary)
+
+                Button("Start another session") {
+                    store.startSession(mode: .lightTouch)
+                }
+                .buttonStyle(.bordered)
+            }
         }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
     }
 }
