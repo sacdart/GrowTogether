@@ -1,0 +1,121 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    if let profile = store.profile {
+                        profileCard(profile)
+                    }
+
+                    aiCard
+                    safetyCard
+                    actionsCard
+                }
+                .padding(20)
+            }
+            .background(Color.growPaper.ignoresSafeArea())
+            .navigationTitle("Settings")
+        }
+    }
+
+    private func profileCard(_ profile: ChildProfile) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Child profile")
+                .font(.title3.bold())
+
+            Text("\(profile.name), age \(profile.age)")
+                .font(.headline)
+                .foregroundStyle(.growInk)
+
+            Text("Home language: \(profile.homeLanguage)")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Text("Interests: \(profile.interests.map(\.title).joined(separator: ", "))")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Text("Common moments: \(profile.commonMoments.map(\.title).joined(separator: ", "))")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private var aiCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Machine learning")
+                .font(.title3.bold())
+
+            Text(store.aiAvailability.message)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Text("The current build uses a curated local catalog plus Apple's Foundation Models framework for recommendation explanation and session guidance when the system model is available.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private var safetyCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Safety principles")
+                .font(.title3.bold())
+
+            ForEach([
+                "Collect as little child data as possible.",
+                "Avoid ads, third-party tracking, and engagement-first design.",
+                "Explain recommendations in simple parent language.",
+                "Do not label children in diagnostic ways.",
+                "Keep transitions explicit so every session has a clear stopping point."
+            ], id: \.self) { item in
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "checkmark.shield.fill")
+                        .foregroundStyle(.growPrimary)
+
+                    Text(item)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private var actionsCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Actions")
+                .font(.title3.bold())
+
+            Button("Refresh guided picks") {
+                Task {
+                    await store.refreshRecommendations()
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.growPrimary)
+
+            Button(role: .destructive) {
+                store.resetAllData()
+            } label: {
+                Text("Reset profile and start over")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
