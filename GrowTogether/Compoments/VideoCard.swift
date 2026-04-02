@@ -47,7 +47,7 @@ struct VideoCard: View {
             .clipShape(Capsule())
         }
         .padding(12)
-        .background(Color(uiColor: .systemBackground))
+        .background(Color.white)
         .cornerRadius(16)
         .shadow(color: .black.opacity(0.06), radius: 6, y: 3)
     }

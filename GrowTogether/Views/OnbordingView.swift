@@ -13,7 +13,7 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
+            Color(.sRGB, white: 0.95, opacity: 1).ignoresSafeArea()
             VStack {
                 // Progress dots
                 HStack(spacing: 8) {
@@ -26,84 +26,86 @@ struct OnboardingView: View {
                 }
                 .padding(.top, 56)
 
-                TabView(selection: $page) {
-                    // Page 0: Welcome
-                    VStack(spacing: 24) {
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 72))
-                            .foregroundColor(.teal)
-                            .padding(28)
-                            .background(Color.teal.opacity(0.12))
-                            .clipShape(Circle())
-                        Text("Welcome to\nGrowGuide")
-                            .font(.system(size: 34, weight: .bold, design: .rounded))
-                            .multilineTextAlignment(.center)
-                        Text("Turn screen time into\nmeaningful learning moments.")
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                    }.tag(0)
-
-                    // Page 1: Name & Age
-                    VStack(alignment: .leading, spacing: 20) {
-                        Text("About your child")
-                            .font(.title2.bold())
-                        TextField("Child's name", text: $name)
-                            .textFieldStyle(.roundedBorder)
-                        Text("Age: \(age)")
-                            .foregroundColor(.secondary)
-                        Slider(value: Binding(get: { Double(age) }, set: { age = Int($0) }),
-                               in: 2...6, step: 1)
-                            .tint(.teal)
-                    }.padding(.horizontal, 28).tag(1)
-
-                    // Page 2: Interests
-                    VStack(alignment: .leading, spacing: 16) {
-                        Text("What does\nyour child love?")
-                            .font(.title2.bold())
-                        LazyVGrid(columns: [GridItem(.flexible()),GridItem(.flexible()),GridItem(.flexible())], spacing: 10) {
-                            ForEach(allInterests, id: \.self) { i in
-                                Button(i) {
-                                    if interests.contains(i) { interests.remove(i) }
-                                    else { interests.insert(i) }
+                Group {
+                    switch page {
+                    case 0:
+                        VStack(spacing: 24) {
+                            Image(systemName: "sparkles")
+                                .font(.system(size: 72))
+                                .foregroundColor(.teal)
+                                .padding(28)
+                                .background(Color.teal.opacity(0.12))
+                                .clipShape(Circle())
+                            Text("Welcome to\nGrowGuide")
+                                .font(.system(size: 34, weight: .bold, design: .rounded))
+                                .multilineTextAlignment(.center)
+                            Text("Turn screen time into\nmeaningful learning moments.")
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                    case 1:
+                        VStack(alignment: .leading, spacing: 20) {
+                            Text("About your child")
+                                .font(.title2.bold())
+                            TextField("Child's name", text: $name)
+                                .textFieldStyle(.roundedBorder)
+                            Text("Age: \(age)")
+                                .foregroundColor(.secondary)
+                            Slider(value: Binding(get: { Double(age) }, set: { age = Int($0) }),
+                                   in: 2...6, step: 1)
+                                .tint(.teal)
+                        }
+                        .padding(.horizontal, 28)
+                    case 2:
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("What does\nyour child love?")
+                                .font(.title2.bold())
+                            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                                ForEach(allInterests, id: \.self) { i in
+                                    Button(i) {
+                                        if interests.contains(i) { interests.remove(i) }
+                                        else { interests.insert(i) }
+                                    }
+                                    .font(.subheadline)
+                                    .padding(.vertical, 10)
+                                    .frame(maxWidth: .infinity)
+                                    .background(interests.contains(i) ? Color.teal : Color.white)
+                                    .foregroundColor(interests.contains(i) ? .white : .primary)
+                                    .cornerRadius(10)
+                                    .overlay(RoundedRectangle(cornerRadius: 10)
+                                        .stroke(interests.contains(i) ? Color.teal : Color.gray.opacity(0.3)))
                                 }
-                                .font(.subheadline)
-                                .padding(.vertical, 10)
-                                .frame(maxWidth: .infinity)
-                                .background(interests.contains(i) ? Color.teal : Color(uiColor: .systemBackground))
-                                .foregroundColor(interests.contains(i) ? .white : .primary)
-                                .cornerRadius(10)
-                                .overlay(RoundedRectangle(cornerRadius: 10)
-                                    .stroke(interests.contains(i) ? Color.teal : Color.gray.opacity(0.3)))
                             }
                         }
-                    }.padding(.horizontal, 28).tag(2)
-
-                    // Page 3: Habits
-                    VStack(alignment: .leading, spacing: 16) {
-                        Text("Home & Habits")
-                            .font(.title2.bold())
-                        TextField("Home language", text: $language)
-                            .textFieldStyle(.roundedBorder)
-                        Text("Typical screen use:")
-                            .foregroundColor(.secondary)
-                        ForEach(ChildProfile.ScreenHabit.allCases, id: \.self) { h in
-                            Button {
-                                habit = h
-                            } label: {
-                                HStack {
-                                    Image(systemName: habit == h ? "checkmark.circle.fill" : "circle")
-                                        .foregroundColor(habit == h ? .teal : .gray)
-                                    Text(h.rawValue).foregroundColor(.primary)
-                                    Spacer()
+                        .padding(.horizontal, 28)
+                    default:
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Home & Habits")
+                                .font(.title2.bold())
+                            TextField("Home language", text: $language)
+                                .textFieldStyle(.roundedBorder)
+                            Text("Typical screen use:")
+                                .foregroundColor(.secondary)
+                            ForEach(ChildProfile.ScreenHabit.allCases, id: \.self) { h in
+                                Button {
+                                    habit = h
+                                } label: {
+                                    HStack {
+                                        Image(systemName: habit == h ? "checkmark.circle.fill" : "circle")
+                                            .foregroundColor(habit == h ? .teal : .gray)
+                                        Text(h.rawValue).foregroundColor(.primary)
+                                        Spacer()
+                                    }
+                                    .padding()
+                                    .background(Color.white)
+                                    .cornerRadius(10)
                                 }
-                                .padding()
-                                .background(Color(uiColor: .systemBackground))
-                                .cornerRadius(10)
                             }
                         }
-                    }.padding(.horizontal, 28).tag(3)
+                        .padding(.horizontal, 28)
+                    }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .never))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 Spacer()
 
