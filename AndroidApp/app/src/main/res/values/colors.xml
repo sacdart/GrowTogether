@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="grow_primary">#28955A</color>
+    <color name="grow_primary_soft">#DEF5ED</color>
+    <color name="grow_sun">#FAC959</color>
+    <color name="grow_sky">#B3D9FA</color>
+    <color name="grow_berry">#D47598</color>
+    <color name="grow_ink">#243A43</color>
+    <color name="grow_paper">#FAF7F0</color>
+    <color name="grow_card">#FFFFFF</color>
+</resources>
