@@ -89,6 +89,22 @@ AndroidApp/
 
 ---
 
+## Insights Design
+
+The Insights screen (`InsightsScreen.kt`) provides a weekly digest of guided viewing activity. It mirrors the iOS `InsightsView` and is composed of four sections:
+
+1. **Metric cards** — Three side-by-side cards at the top: *Sessions* (total guided sessions completed this week), *AI-guided* (sessions that used on-device ML personalization), and *Smooth ends* (sessions that closed with the planned transition cue). Each card shows an emoji icon, a large numeric value, and a short label. (On iOS, *Smooth endings* appears on the Home tab instead, so the iOS Insights screen shows only two metric cards.)
+
+2. **Developmental coverage** — A labeled `LinearProgressIndicator` for each `DevelopmentalArea` (Language, Emotion, Counting, Calming, Creativity, Movement, Science). Each bar is scaled relative to the most-active area that week. The bar color and area icon come from `GrowColors.areaColor()` and `DevelopmentalArea.icon` respectively.
+
+3. **Recent sessions** — An itemized list of the last five completed `ViewingSession` records. Each row shows the area icon, video title, parent support mode, routine moment, duration, ending quality (smooth or quick), and the session date.
+
+4. **Why this matters** — A brief impact card that surfaces the research rationale: co-viewed media with clear stopping points and follow-up activities leads to better developmental outcomes than passive screen time.
+
+All data is derived from the locally stored `sessions` `StateFlow` via `AppViewModel.weeklyDigest()`. No network requests are made on this screen.
+
+---
+
 ## Session Flow
 
 ```
