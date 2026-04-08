@@ -52,6 +52,7 @@ GrowTogether/
 │   │   └── InsightsView.swift  # Weekly session digest
 │   ├── Library/
 │   │   └── LibraryView.swift   # Browsable video catalog
+│   ├── ChildModeView.swift     # Child-facing demo launched from an active session
 │   ├── ContentView.swift       # Root tab container
 │   ├── HomeView.swift          # Main dashboard and guided picks
 │   ├── SessionView.swift       # Active session and countdown

@@ -89,6 +89,7 @@ private struct EmptySessionCard: View {
 private struct ActiveSessionCard: View {
     let session: ActiveSession
     @Environment(AppStore.self) private var store
+    @State private var showChildMode = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -115,6 +116,20 @@ private struct ActiveSessionCard: View {
             } else {
                 choiceCard
             }
+
+            Button {
+                showChildMode = true
+            } label: {
+                Label("Hand to child", systemImage: "figure.and.child.holdinghands")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.growPrimary)
+        }
+        .fullScreenCover(isPresented: $showChildMode) {
+            ChildModeView(isPresented: $showChildMode)
         }
     }
 
