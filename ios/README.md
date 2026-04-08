@@ -70,6 +70,20 @@ GrowTogether/
 - **Weekly insights** — Total guided minutes, smooth ending count, AI-guided session count, and a developmental area breakdown.
 - **Privacy by design** — All data stays on device. No ads, no third-party analytics, no autoplay, no engagement-first design.
 
+## Insights Design
+
+The Insights tab provides a weekly digest of guided viewing activity. It is composed of four sections:
+
+1. **Metric cards** — Two side-by-side cards at the top of the screen: *Sessions* (total guided sessions completed this week) and *AI-guided* (sessions for which Apple Intelligence personalization was used). Each card shows a large numeric value, a human-readable label, a supporting detail line, and a tinted SF Symbol icon. (The *Smooth endings* metric is surfaced on the Home tab instead, keeping Insights focused on learning-area data.)
+
+2. **Developmental coverage** — A labeled `ProgressView` bar for each `DevelopmentalArea` (Language, Emotion, Counting, Calming, Creativity, Movement, Science). Each bar is scaled relative to the most-active area that week, so parents can see at a glance which developmental goals have received the most attention. The bar color matches the area's tint defined in `GrowTheme.swift`.
+
+3. **Recent sessions** — An itemized list of the last five completed `ViewingSession` records. Each row shows the video title, parent support mode, routine moment, date and time, duration in minutes, and whether the session ended smoothly (with the planned transition cue) or quickly (ended early by the parent).
+
+4. **Why this matters** — A brief impact card with three plain-language statements: one at the *individual* level (stronger fit between video, age, and moment), one at the *family* level (clearer stopping points and less guesswork), and one at the *community* level (a healthier model of child-safe design compared with open recommendation feeds).
+
+All data is derived from the locally stored `[ViewingSession]` array via `RecommendationEngine.weeklyDigest(from:)`. No network requests are made on this screen.
+
 ## Safety Principles
 
 - Collect as little child data as possible.
