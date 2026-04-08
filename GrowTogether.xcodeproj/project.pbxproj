@@ -27,6 +27,7 @@
 		8EC95A982F7EA54A00590FC0 /* GrowTogether.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrowTogether.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8EC95AA72F7EA54C00590FC0 /* GrowTogetherTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowTogetherTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8EC95AB12F7EA54C00590FC0 /* GrowTogetherUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrowTogetherUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5556481F21F94398955494A1 /* GrowTogetherKids.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrowTogetherKids.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -43,6 +44,11 @@
 		8EC95ADC2F7EA76600590FC0 /* GrowTogether */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = GrowTogether;
+			sourceTree = "<group>";
+		};
+		917968983B344967AE064735 /* GrowTogetherKids */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GrowTogetherKids;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +75,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		187BEF9754954C7784792545 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -76,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				8EC95ADC2F7EA76600590FC0 /* GrowTogether */,
+				917968983B344967AE064735 /* GrowTogetherKids */,
 				8EC95AC42F7EA6FE00590FC0 /* New Group */,
 				8EC95AAA2F7EA54C00590FC0 /* GrowTogetherTests */,
 				8EC95AB42F7EA54C00590FC0 /* GrowTogetherUITests */,
@@ -87,6 +101,7 @@
 			isa = PBXGroup;
 			children = (
 				8EC95A982F7EA54A00590FC0 /* GrowTogether.app */,
+				5556481F21F94398955494A1 /* GrowTogetherKids.app */,
 				8EC95AA72F7EA54C00590FC0 /* GrowTogetherTests.xctest */,
 				8EC95AB12F7EA54C00590FC0 /* GrowTogetherUITests.xctest */,
 			);
@@ -171,6 +186,28 @@
 			productReference = 8EC95AB12F7EA54C00590FC0 /* GrowTogetherUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		511FE58A5E814068A500A96B /* GrowTogetherKids */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78CF708644B54D95AC2F88E8 /* Build configuration list for PBXNativeTarget "GrowTogetherKids" */;
+			buildPhases = (
+				EDA31F08E2A2407EAEA6C845 /* Sources */,
+				187BEF9754954C7784792545 /* Frameworks */,
+				01FE77ABF94F4321AEAB2E04 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				917968983B344967AE064735 /* GrowTogetherKids */,
+			);
+			name = GrowTogetherKids;
+			packageProductDependencies = (
+			);
+			productName = GrowTogetherKids;
+			productReference = 5556481F21F94398955494A1 /* GrowTogetherKids.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -192,6 +229,9 @@
 						CreatedOnToolsVersion = 26.4;
 						TestTargetID = 8EC95A972F7EA54A00590FC0;
 					};
+					511FE58A5E814068A500A96B = {
+						CreatedOnToolsVersion = 26.4;
+					};
 				};
 			};
 			buildConfigurationList = 8EC95A932F7EA54A00590FC0 /* Build configuration list for PBXProject "GrowTogether" */;
@@ -209,6 +249,7 @@
 			projectRoot = "";
 			targets = (
 				8EC95A972F7EA54A00590FC0 /* GrowTogether */,
+				511FE58A5E814068A500A96B /* GrowTogetherKids */,
 				8EC95AA62F7EA54C00590FC0 /* GrowTogetherTests */,
 				8EC95AB02F7EA54C00590FC0 /* GrowTogetherUITests */,
 			);
@@ -237,6 +278,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		01FE77ABF94F4321AEAB2E04 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -255,6 +303,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		8EC95AAD2F7EA54C00590FC0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDA31F08E2A2407EAEA6C845 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -573,6 +628,90 @@
 			};
 			name = Release;
 		};
+		464EEEBB9757431C96B6A4B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Group.GrowTogetherKids;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.4;
+			};
+			name = Debug;
+		};
+		CB5AC311C1854F6A8C7A392C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Group.GrowTogetherKids;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.4;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -608,6 +747,15 @@
 			buildConfigurations = (
 				8EC95AC22F7EA54C00590FC0 /* Debug */,
 				8EC95AC32F7EA54C00590FC0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		78CF708644B54D95AC2F88E8 /* Build configuration list for PBXNativeTarget "GrowTogetherKids" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				464EEEBB9757431C96B6A4B5 /* Debug */,
+				CB5AC311C1854F6A8C7A392C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
