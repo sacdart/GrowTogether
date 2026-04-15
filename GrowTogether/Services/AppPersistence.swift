@@ -3,6 +3,7 @@ import Foundation
 enum AppPersistence {
     private static let profileKey = "growtogether.profile.v1"
     private static let sessionsKey = "growtogether.sessions.v1"
+    private static let lastVideoCueSettingsKey = "growtogether.lastVideoCueSettings.v1"
 
     static func loadProfile() -> ChildProfile? {
         decode(ChildProfile.self, forKey: profileKey)
@@ -20,10 +21,19 @@ enum AppPersistence {
         encode(sessions, forKey: sessionsKey)
     }
 
+    static func loadLastVideoCueSettings() -> LastVideoCueSettings {
+        decode(LastVideoCueSettings.self, forKey: lastVideoCueSettingsKey) ?? LastVideoCueSettings()
+    }
+
+    static func saveLastVideoCueSettings(_ settings: LastVideoCueSettings) {
+        encode(settings, forKey: lastVideoCueSettingsKey)
+    }
+
     static func clearAll() {
         let defaults = UserDefaults.standard
         defaults.removeObject(forKey: profileKey)
         defaults.removeObject(forKey: sessionsKey)
+        defaults.removeObject(forKey: lastVideoCueSettingsKey)
     }
 
     private static func encode<T: Encodable>(_ value: T?, forKey key: String) {

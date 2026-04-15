@@ -11,6 +11,7 @@ struct SettingsView: View {
                         profileCard(profile)
                     }
 
+                    lastVideoCueCard
                     companionCard
                     aiCard
                     safetyCard
@@ -43,6 +44,111 @@ struct SettingsView: View {
             Text("Common moments: \(profile.commonMoments.map(\.title).joined(separator: ", "))")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+        }
+        .padding(18)
+        .background(Color.growCard)
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private var lastVideoCueCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Last video cue")
+                .font(.title3.bold())
+
+            Text("Show a clear ending cue on the final video. You can keep the built-in age-aware copy, write your own cue by age band, and choose how it sounds.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            VStack(alignment: .leading, spacing: 8) {
+                if let profile = store.profile {
+                    Text("Preview for \(profile.name), age \(profile.age)")
+                        .font(.headline)
+                        .foregroundStyle(Color.growInk)
+
+                    Text("Current age band: \(LastVideoCueAgeBand.forAge(profile.age).title)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Cue preview")
+                        .font(.headline)
+                        .foregroundStyle(Color.growInk)
+                }
+
+                Text(store.lastVideoCuePreviewText)
+                    .font(.body)
+                    .foregroundStyle(Color.growInk)
+            }
+            .padding(16)
+            .background(Color.growPaper)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Playback")
+                    .font(.headline)
+
+                Picker("Playback", selection: playbackModeBinding) {
+                    ForEach(LastVideoCueAudioMode.allCases) { mode in
+                        Text(mode.title).tag(mode)
+                    }
+                }
+                .pickerStyle(.menu)
+
+                Text(store.lastVideoCueSettings.audioMode.summary)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            if store.lastVideoCueSettings.audioMode != .textOnly {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Voice style")
+                        .font(.headline)
+
+                    Picker("Voice style", selection: voiceStyleBinding) {
+                        ForEach(LastVideoCueVoiceStyle.allCases) { style in
+                            Text(style.title).tag(style)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    Text(store.lastVideoCueSettings.voiceStyle.summary)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            if store.lastVideoCueSettings.audioMode == .parentRecording || store.hasParentRecordedCue || store.isRecordingLastVideoCue {
+                parentRecordingControls
+            }
+
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Age-based cue text")
+                    .font(.headline)
+
+                Text("Leave a field blank to keep the app's default cue for that age band.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
+                ForEach(LastVideoCueAgeBand.allCases) { band in
+                    LastVideoCuePromptEditor(
+                        band: band,
+                        text: promptBinding(for: band)
+                    )
+                }
+            }
+
+            if let notice = store.lastVideoCueNotice {
+                Text(notice)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            if store.lastVideoCueSettings.audioMode != .textOnly, !store.isRecordingLastVideoCue {
+                Button("Play cue preview") {
+                    store.previewLastVideoCue()
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.growPrimary)
+            }
         }
         .padding(18)
         .background(Color.growCard)
@@ -144,10 +250,110 @@ struct SettingsView: View {
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 
+    private var parentRecordingControls: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Parent recording")
+                .font(.headline)
+
+            if store.hasParentRecordedCue {
+                Text("A saved parent cue is ready to play during the countdown.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else {
+                Text("Record your own spoken cue or gentle sound for the last video flow.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            if store.lastVideoCueSettings.audioMode == .parentRecording, !store.hasParentRecordedCue {
+                Text("If no recording is saved yet, the app will fall back to the spoken cue.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: 12) {
+                if store.isRecordingLastVideoCue {
+                    Button("Stop recording") {
+                        store.stopLastVideoCueRecording()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.red)
+                } else {
+                    Button(store.hasParentRecordedCue ? "Replace recording" : "Record cue") {
+                        Task {
+                            await store.startLastVideoCueRecording()
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(.growPrimary)
+                }
+
+                if store.hasParentRecordedCue, !store.isRecordingLastVideoCue {
+                    Button("Delete recording", role: .destructive) {
+                        store.deleteLastVideoCueRecording()
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+        }
+        .padding(16)
+        .background(Color.growPaper)
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var playbackModeBinding: Binding<LastVideoCueAudioMode> {
+        Binding(
+            get: { store.lastVideoCueSettings.audioMode },
+            set: { store.lastVideoCueSettings.audioMode = $0 }
+        )
+    }
+
+    private var voiceStyleBinding: Binding<LastVideoCueVoiceStyle> {
+        Binding(
+            get: { store.lastVideoCueSettings.voiceStyle },
+            set: { store.lastVideoCueSettings.voiceStyle = $0 }
+        )
+    }
+
+    private func promptBinding(for band: LastVideoCueAgeBand) -> Binding<String> {
+        Binding(
+            get: { store.lastVideoCueSettings.storedPrompt(for: band) },
+            set: { store.updateLastVideoCuePrompt($0, for: band) }
+        )
+    }
+
     private func demoPairCode(for profile: ChildProfile) -> String {
         let letters = profile.name.uppercased().filter(\.isLetter)
         let prefix = String(letters.prefix(4)).padding(toLength: 4, withPad: "STAR", startingAt: 0)
         let suffix = String(format: "%02d", max(3, min(profile.name.count * 7, 88)))
         return "\(prefix)-\(suffix)"
+    }
+}
+
+private struct LastVideoCuePromptEditor: View {
+    let band: LastVideoCueAgeBand
+    @Binding var text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(band.title)
+                .font(.headline)
+
+            Text(band.summary)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            TextField("Leave blank to use the built-in cue.", text: $text, axis: .vertical)
+                .lineLimit(2...5)
+                .padding(12)
+                .background(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Color.growPaper)
+                )
+
+            Text("Example: \(band.examplePrompt)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
     }
 }

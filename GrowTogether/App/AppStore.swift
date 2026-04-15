@@ -17,10 +17,19 @@ final class AppStore {
     var aiAvailability: AppleIntelligenceAvailability = .unsupported
     var isRefreshingRecommendations = false
     var lastUpdatedAt: Date?
+    var lastVideoCueSettings = LastVideoCueSettings() {
+        didSet {
+            AppPersistence.saveLastVideoCueSettings(lastVideoCueSettings)
+            syncCurrentSessionTransitionCue()
+        }
+    }
+    var isRecordingLastVideoCue = false
+    var lastVideoCueNotice: String?
 
     @ObservationIgnored private let catalog = SampleCatalog.videos
     @ObservationIgnored private let engine = RecommendationEngine()
     @ObservationIgnored private let aiService = AppleIntelligenceService()
+    @ObservationIgnored private let lastVideoCueAudioService = LastVideoCueAudioService()
     @ObservationIgnored private var didBootstrap = false
     @ObservationIgnored private var countdownTask: Task<Void, Never>?
 
@@ -28,6 +37,7 @@ final class AppStore {
         profile = AppPersistence.loadProfile()
         sessions = AppPersistence.loadSessions()
         aiAvailability = aiService.availability()
+        lastVideoCueSettings = AppPersistence.loadLastVideoCueSettings()
 
         if let profile, let firstMoment = profile.commonMoments.first {
             selectedMoment = firstMoment
@@ -57,6 +67,17 @@ final class AppStore {
 
     var weeklyDigest: WeeklyDigest {
         engine.weeklyDigest(from: sessions)
+    }
+
+    var hasParentRecordedCue: Bool {
+        lastVideoCueAudioService.hasRecording(named: lastVideoCueSettings.parentRecordingFileName)
+    }
+
+    var lastVideoCuePreviewText: String {
+        let fallback = currentSession?.selectedRecommendation?.support.transitionCue
+            ?? recommendations.first?.support.transitionCue
+            ?? defaultLastVideoCuePreview
+        return resolvedLastVideoCue(from: fallback)
     }
 
     func bootstrap() async {
@@ -165,6 +186,7 @@ final class AppStore {
 
     func startSession(mode: ParentSupportMode, recommendation: VideoRecommendationCard? = nil) {
         countdownTask?.cancel()
+        lastVideoCueAudioService.stopPlayback()
         completionSummary = nil
 
         currentSession = ActiveSession(
@@ -173,7 +195,7 @@ final class AppStore {
             availableChoices: makeUniqueChoices(preferred: recommendation),
             selectedRecommendation: recommendation,
             countdownSeconds: nil,
-            transitionMessage: recommendation?.support.transitionCue ?? ""
+            transitionMessage: recommendation.map { resolvedLastVideoCue(from: $0.support.transitionCue) } ?? ""
         )
 
         activeTab = .session
@@ -182,16 +204,18 @@ final class AppStore {
     func pickRecommendation(_ recommendation: VideoRecommendationCard) {
         guard var currentSession else { return }
         currentSession.selectedRecommendation = recommendation
-        currentSession.transitionMessage = recommendation.support.transitionCue
+        currentSession.transitionMessage = resolvedLastVideoCue(from: recommendation.support.transitionCue)
         self.currentSession = currentSession
     }
 
     func beginEndingFlow() {
         guard var currentSession, let recommendation = currentSession.selectedRecommendation else { return }
 
-        currentSession.transitionMessage = recommendation.support.transitionCue
+        let transitionCue = resolvedLastVideoCue(from: recommendation.support.transitionCue)
+        currentSession.transitionMessage = transitionCue
         currentSession.countdownSeconds = 8
         self.currentSession = currentSession
+        playLastVideoCue(text: transitionCue)
 
         countdownTask?.cancel()
         countdownTask = Task { [weak self] in
@@ -220,11 +244,13 @@ final class AppStore {
 
     func cancelSession() {
         countdownTask?.cancel()
+        lastVideoCueAudioService.stopPlayback()
         currentSession = nil
     }
 
     func reopenChoices() {
         countdownTask?.cancel()
+        lastVideoCueAudioService.stopPlayback()
 
         guard var currentSession else { return }
         currentSession.selectedRecommendation = nil
@@ -239,6 +265,8 @@ final class AppStore {
 
     func resetAllData() {
         countdownTask?.cancel()
+        lastVideoCueAudioService.stopPlayback()
+        lastVideoCueAudioService.deleteRecording(named: lastVideoCueSettings.parentRecordingFileName)
         profile = nil
         recommendations = []
         sessions = []
@@ -247,7 +275,58 @@ final class AppStore {
         selectedAreaFilter = nil
         selectedMoment = .busyHome
         homeHeadline = "A calmer, guided way to watch"
+        coachTip = "Short, clear parent language works best for ages 2 to 6."
+        lastVideoCueSettings = LastVideoCueSettings()
+        isRecordingLastVideoCue = false
+        lastVideoCueNotice = nil
         AppPersistence.clearAll()
+    }
+
+    func previewLastVideoCue() {
+        lastVideoCueNotice = nil
+        playLastVideoCue(text: lastVideoCuePreviewText)
+    }
+
+    func updateLastVideoCuePrompt(_ prompt: String, for band: LastVideoCueAgeBand) {
+        lastVideoCueSettings.setPrompt(prompt, for: band)
+    }
+
+    func startLastVideoCueRecording() async {
+        lastVideoCueNotice = nil
+        let hasPermission = await lastVideoCueAudioService.requestRecordPermission()
+
+        guard hasPermission else {
+            lastVideoCueNotice = "Microphone access is needed to record a parent cue."
+            return
+        }
+
+        do {
+            let fileName = try lastVideoCueAudioService.startRecording(existingFileName: lastVideoCueSettings.parentRecordingFileName)
+            lastVideoCueSettings.parentRecordingFileName = fileName
+            isRecordingLastVideoCue = true
+            lastVideoCueNotice = "Recording started. Tap stop when your cue is done."
+        } catch {
+            lastVideoCueNotice = error.localizedDescription
+        }
+    }
+
+    func stopLastVideoCueRecording() {
+        guard isRecordingLastVideoCue else { return }
+
+        if let fileName = lastVideoCueAudioService.stopRecording() {
+            lastVideoCueSettings.parentRecordingFileName = fileName
+            lastVideoCueNotice = "Parent recording saved."
+        } else {
+            lastVideoCueNotice = "The recording could not be saved."
+        }
+
+        isRecordingLastVideoCue = false
+    }
+
+    func deleteLastVideoCueRecording() {
+        lastVideoCueAudioService.deleteRecording(named: lastVideoCueSettings.parentRecordingFileName)
+        lastVideoCueSettings.parentRecordingFileName = nil
+        lastVideoCueNotice = "Parent recording removed."
     }
 
     private func finishSession(endedSmoothly: Bool) {
@@ -260,6 +339,7 @@ final class AppStore {
         }
 
         countdownTask?.cancel()
+        lastVideoCueAudioService.stopPlayback()
 
         let record = ViewingSession(
             date: Date(),
@@ -307,5 +387,39 @@ final class AppStore {
         }
 
         return Array(choices.prefix(3))
+    }
+
+    private var defaultLastVideoCuePreview: String {
+        guard let profile else {
+            return "This is the last video. After it ends, we move on to the next part of the routine together."
+        }
+
+        switch LastVideoCueAgeBand.forAge(profile.age) {
+        case .ages2to3:
+            return "Last video, then we do our next calm thing together."
+        case .ages4to5:
+            return "This is the last video. When it ends, we move to our next activity."
+        case .age6:
+            return "This is the last video. After it ends, we move on to the next part of the routine together."
+        }
+    }
+
+    private func resolvedLastVideoCue(from fallback: String) -> String {
+        guard let age = profile?.age else { return fallback }
+        return lastVideoCueSettings.customPrompt(for: age) ?? fallback
+    }
+
+    private func playLastVideoCue(text: String) {
+        lastVideoCueAudioService.playCue(
+            text: text,
+            settings: lastVideoCueSettings,
+            homeLanguage: profile?.homeLanguage
+        )
+    }
+
+    private func syncCurrentSessionTransitionCue() {
+        guard var currentSession, let recommendation = currentSession.selectedRecommendation else { return }
+        currentSession.transitionMessage = resolvedLastVideoCue(from: recommendation.support.transitionCue)
+        self.currentSession = currentSession
     }
 }

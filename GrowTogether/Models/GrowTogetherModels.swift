@@ -162,6 +162,97 @@ enum DevelopmentalArea: String, CaseIterable, Codable, Identifiable, Sendable {
     }
 }
 
+enum LastVideoCueAgeBand: String, CaseIterable, Codable, Identifiable, Sendable {
+    case ages2to3
+    case ages4to5
+    case age6
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .ages2to3: "Ages 2 to 3"
+        case .ages4to5: "Ages 4 to 5"
+        case .age6: "Age 6"
+        }
+    }
+
+    var summary: String {
+        switch self {
+        case .ages2to3: "Short, concrete language with a calm next step."
+        case .ages4to5: "Clear language that names the ending and what happens next."
+        case .age6: "Slightly fuller language that still keeps the limit predictable."
+        }
+    }
+
+    var examplePrompt: String {
+        switch self {
+        case .ages2to3: "Last video, then we do our next calm thing together."
+        case .ages4to5: "This is the last video. When it ends, we move to our next activity."
+        case .age6: "This is the last video. After it ends, we move on to the next part of the routine."
+        }
+    }
+
+    static func forAge(_ age: Int) -> LastVideoCueAgeBand {
+        switch age {
+        case ..<4:
+            return .ages2to3
+        case 4...5:
+            return .ages4to5
+        default:
+            return .age6
+        }
+    }
+}
+
+enum LastVideoCueAudioMode: String, CaseIterable, Codable, Identifiable, Sendable {
+    case textOnly
+    case spokenCue
+    case parentRecording
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .textOnly: "Text only"
+        case .spokenCue: "Spoken cue"
+        case .parentRecording: "Parent recording"
+        }
+    }
+
+    var summary: String {
+        switch self {
+        case .textOnly: "Show the cue on screen without sound."
+        case .spokenCue: "Read the cue aloud with the system voice."
+        case .parentRecording: "Play a parent-recorded cue or sound."
+        }
+    }
+}
+
+enum LastVideoCueVoiceStyle: String, CaseIterable, Codable, Identifiable, Sendable {
+    case gentle
+    case warm
+    case playful
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .gentle: "Gentle"
+        case .warm: "Warm"
+        case .playful: "Playful"
+        }
+    }
+
+    var summary: String {
+        switch self {
+        case .gentle: "Softer and slower."
+        case .warm: "Balanced and steady."
+        case .playful: "A little brighter and more upbeat."
+        }
+    }
+}
+
 enum VideoPace: String, Codable, Sendable {
     case slow
     case steady
@@ -182,6 +273,46 @@ struct ChildProfile: Codable, Equatable, Sendable {
     var screenHabit: ScreenHabit
     var emotionalPatterns: [EmotionalPattern]
     var commonMoments: [RoutineMoment]
+}
+
+struct LastVideoCueSettings: Codable, Equatable, Sendable {
+    var audioMode: LastVideoCueAudioMode = .spokenCue
+    var voiceStyle: LastVideoCueVoiceStyle = .gentle
+    var ages2to3Prompt: String = ""
+    var ages4to5Prompt: String = ""
+    var age6Prompt: String = ""
+    var parentRecordingFileName: String?
+
+    func storedPrompt(for band: LastVideoCueAgeBand) -> String {
+        switch band {
+        case .ages2to3:
+            return ages2to3Prompt
+        case .ages4to5:
+            return ages4to5Prompt
+        case .age6:
+            return age6Prompt
+        }
+    }
+
+    func customPrompt(for age: Int) -> String? {
+        trimmedPrompt(for: .forAge(age))
+    }
+
+    mutating func setPrompt(_ prompt: String, for band: LastVideoCueAgeBand) {
+        switch band {
+        case .ages2to3:
+            ages2to3Prompt = prompt
+        case .ages4to5:
+            ages4to5Prompt = prompt
+        case .age6:
+            age6Prompt = prompt
+        }
+    }
+
+    private func trimmedPrompt(for band: LastVideoCueAgeBand) -> String? {
+        let trimmed = storedPrompt(for: band).trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
 }
 
 struct VideoResource: Identifiable, Codable, Hashable, Sendable {
