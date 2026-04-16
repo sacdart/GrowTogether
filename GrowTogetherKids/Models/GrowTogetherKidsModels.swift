@@ -44,9 +44,9 @@ enum KidScreenTimeStage: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var summary: String {
         switch self {
-        case .pickOne: "Now you choose one. After that, you get one last screen turn."
-        case .lastOne: "When this one ends, the screen says bye-bye."
-        case .allDone: "Nice job stopping. Now it is time for your next real-world thing."
+        case .pickOne: "One now. One later."
+        case .lastOne: "This one ends screen time."
+        case .allDone: "Screen away. Helper job time."
         }
     }
 
@@ -60,33 +60,33 @@ enum KidScreenTimeStage: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var nowText: String {
         switch self {
-        case .pickOne: "Choose one short adventure."
-        case .lastOne: "Enjoy this last screen choice."
+        case .pickOne: "Choose one."
+        case .lastOne: "Watch this last one."
         case .allDone: "Put the screen away."
         }
     }
 
     var nextText: String {
         switch self {
-        case .pickOne: "After it ends, you get one last pick."
-        case .lastOne: "After it ends, wave bye-bye to the screen."
-        case .allDone: "Do one calm helper job."
+        case .pickOne: "Then you get one last pick."
+        case .lastOne: "Then wave bye-bye."
+        case .allDone: "Do one helper job."
         }
     }
 
     var laterText: String {
         switch self {
-        case .pickOne: "Then it is time for a helper job."
-        case .lastOne: "Then it is time for a helper job."
-        case .allDone: "Later you can come back for a new plan."
+        case .pickOne: "After that, helper job time."
+        case .lastOne: "After that, helper job time."
+        case .allDone: "Later you can start again."
         }
     }
 
     var actionTitle: String {
         switch self {
-        case .pickOne: "Show next step"
-        case .lastOne: "Show all-done card"
-        case .allDone: "Start a new screen plan"
+        case .pickOne: "Next step"
+        case .lastOne: "All done card"
+        case .allDone: "Start again"
         }
     }
 

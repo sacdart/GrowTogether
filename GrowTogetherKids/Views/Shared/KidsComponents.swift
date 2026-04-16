@@ -125,25 +125,28 @@ struct KidsPrimaryChoiceCard: View {
         VStack(alignment: .leading, spacing: 16) {
             RoundedRectangle(cornerRadius: 26, style: .continuous)
                 .fill(tint.opacity(0.16))
-                .frame(height: 148)
+                .frame(height: 132)
                 .overlay(
                     VStack(spacing: 12) {
                         Image(systemName: systemImage)
-                            .font(.system(size: 40, weight: .bold))
+                            .font(.system(size: 36, weight: .bold))
                             .foregroundStyle(tint)
 
                         Text(title)
-                            .font(.system(size: 26, weight: .bold, design: .rounded))
+                            .font(.system(size: 24, weight: .bold, design: .rounded))
                             .foregroundStyle(Color.kidsInk)
+                            .multilineTextAlignment(.center)
                     }
+                    .padding(.horizontal, 12)
                 )
 
             Text(subtitle)
                 .font(.headline)
                 .foregroundStyle(Color.kidsInk)
+                .lineLimit(2)
 
             Text(detail)
-                .font(.subheadline)
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
 
             Button(action: action) {

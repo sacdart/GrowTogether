@@ -41,25 +41,25 @@ struct KidsAdventureView: View {
 
     private var choiceSection: some View {
         KidsPanel(
-            title: "Choose one of three",
-            subtitle: "No endless scrolling. Just a small, safe set."
+            title: "Choose one of two",
+            subtitle: "Only two choices show at a time."
         ) {
             VStack(spacing: 14) {
-                ForEach(store.curatedAdventureChoices) { adventure in
+                ForEach(store.playAdventureChoices) { adventure in
                     KidsPrimaryChoiceCard(
                         title: adventure.title,
-                        subtitle: adventure.summary,
-                        detail: "\(adventure.durationMinutes) minutes • +\(adventure.starReward) stars",
+                        subtitle: "Short and simple.",
+                        detail: "\(adventure.durationMinutes) min • +\(adventure.starReward) stars",
                         systemImage: adventure.systemImage,
                         tint: adventure.theme.tint,
-                        actionTitle: "Play \(adventure.title)"
+                        actionTitle: "Play"
                     ) {
                         store.launchAdventure(adventure)
                     }
                 }
 
                 if store.adventures.count > 3 {
-                    Button("Show 3 different choices") {
+                    Button("Show 2 new choices") {
                         store.cycleAdventureChoices()
                     }
                     .buttonStyle(.bordered)

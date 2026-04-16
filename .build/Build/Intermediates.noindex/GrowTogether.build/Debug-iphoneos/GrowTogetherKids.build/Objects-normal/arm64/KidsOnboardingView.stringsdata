@@ -7,7 +7,7 @@
         "key": "Make your kid space",
         "location": {
           "startingColumn": 18,
-          "startingLine": 29
+          "startingLine": 28
         }
       },
       {
@@ -15,7 +15,7 @@
         "key": "Pick a name, an age, and one helper buddy.",
         "location": {
           "startingColumn": 18,
-          "startingLine": 33
+          "startingLine": 32
         }
       },
       {
@@ -23,31 +23,7 @@
         "key": "Then the child sees a simple home with short choices, clear endings, and stars.",
         "location": {
           "startingColumn": 18,
-          "startingLine": 37
-        }
-      },
-      {
-        "comment": "",
-        "key": "A pair code can be shown later.",
-        "location": {
-          "startingColumn": 23,
-          "startingLine": 53
-        }
-      },
-      {
-        "comment": "",
-        "key": "The child app works on its own right away.",
-        "location": {
-          "startingColumn": 23,
-          "startingLine": 54
-        }
-      },
-      {
-        "comment": "",
-        "key": "A grown-up can help with setup and check-ins.",
-        "location": {
-          "startingColumn": 23,
-          "startingLine": 55
+          "startingLine": 36
         }
       },
       {
@@ -55,7 +31,7 @@
         "key": "Kid name",
         "location": {
           "startingColumn": 27,
-          "startingLine": 68
+          "startingLine": 52
         }
       },
       {
@@ -63,7 +39,7 @@
         "key": "Adjust age",
         "location": {
           "startingColumn": 29,
-          "startingLine": 83
+          "startingLine": 67
         }
       },
       {
@@ -71,7 +47,7 @@
         "key": "Age",
         "location": {
           "startingColumn": 30,
-          "startingLine": 73
+          "startingLine": 57
         }
       },
       {
@@ -79,7 +55,7 @@
         "key": "%lld",
         "location": {
           "startingColumn": 30,
-          "startingLine": 78
+          "startingLine": 62
         }
       },
       {
@@ -87,7 +63,7 @@
         "key": "Choose a buddy",
         "location": {
           "startingColumn": 26,
-          "startingLine": 88
+          "startingLine": 72
         }
       },
       {
@@ -95,7 +71,7 @@
         "key": "Start my kid space",
         "location": {
           "startingColumn": 22,
-          "startingLine": 115
+          "startingLine": 99
         }
       }
     ]

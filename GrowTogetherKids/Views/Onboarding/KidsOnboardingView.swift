@@ -14,7 +14,6 @@ struct KidsOnboardingView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     heroCard
-                    pairingCard
                     profileCard
                     createButton
                 }
@@ -42,21 +41,6 @@ struct KidsOnboardingView: View {
         .padding(24)
         .background(LinearGradient.kidsHero)
         .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-    }
-
-    private var pairingCard: some View {
-        KidsPanel(
-            title: "Grown-up helper",
-            subtitle: "Optional"
-        ) {
-            VStack(alignment: .leading, spacing: 12) {
-                Label("A pair code can be shown later.", systemImage: "link.badge.plus")
-                Label("The child app works on its own right away.", systemImage: "figure.child")
-                Label("A grown-up can help with setup and check-ins.", systemImage: "person.2.fill")
-            }
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(Color.kidsInk)
-        }
     }
 
     private var profileCard: some View {

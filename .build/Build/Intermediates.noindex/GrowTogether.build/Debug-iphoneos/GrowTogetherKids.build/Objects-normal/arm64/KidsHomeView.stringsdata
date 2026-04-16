@@ -7,15 +7,15 @@
         "key": "Today",
         "location": {
           "startingColumn": 30,
-          "startingLine": 24
+          "startingLine": 22
         }
       },
       {
         "comment": "",
-        "key": "Show 3 different choices",
+        "key": "See more choices",
         "location": {
-          "startingColumn": 28,
-          "startingLine": 115
+          "startingColumn": 24,
+          "startingLine": 99
         }
       },
       {
@@ -23,15 +23,7 @@
         "key": "Later you can start a new short screen plan.",
         "location": {
           "startingColumn": 22,
-          "startingLine": 141
-        }
-      },
-      {
-        "comment": "",
-        "key": "Next badge: %@",
-        "location": {
-          "startingColumn": 26,
-          "startingLine": 173
+          "startingLine": 124
         }
       }
     ]

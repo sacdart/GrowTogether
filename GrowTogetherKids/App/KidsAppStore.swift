@@ -59,6 +59,10 @@ final class KidsAppStore {
         curatedAdventureChoices.first ?? featuredAdventure
     }
 
+    var playAdventureChoices: [KidAdventure] {
+        Array(curatedAdventureChoices.prefix(2))
+    }
+
     var alternateAdventureChoices: [KidAdventure] {
         Array(curatedAdventureChoices.dropFirst())
     }
@@ -137,6 +141,7 @@ final class KidsAppStore {
     func cycleAdventureChoices() {
         guard adventures.count > 2 else { return }
         adventureChoiceOffset = (adventureChoiceOffset + 1) % max(adventures.count - 1, 1)
+        persist()
     }
 
     func advanceScreenTimeStage() {

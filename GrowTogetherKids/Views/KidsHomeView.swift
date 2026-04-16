@@ -15,8 +15,6 @@ struct KidsHomeView: View {
                     } else {
                         pickOneSection
                     }
-
-                    progressSection
                 }
                 .padding(20)
             }
@@ -80,44 +78,29 @@ struct KidsHomeView: View {
 
     private var pickOneSection: some View {
         KidsPanel(
-            title: "Pick one thing",
-            subtitle: "Only a few clear choices show up at once."
+            title: "Play now",
+            subtitle: "Start with one clear choice."
         ) {
             VStack(spacing: 14) {
                 let primary = store.primaryAdventureChoice
 
                 KidsPrimaryChoiceCard(
                     title: primary.title,
-                    subtitle: primary.summary,
-                    detail: "\(primary.durationMinutes) minutes • +\(primary.starReward) stars",
+                    subtitle: "One short adventure.",
+                    detail: "\(primary.durationMinutes) min • +\(primary.starReward) stars",
                     systemImage: primary.systemImage,
                     tint: primary.theme.tint,
-                    actionTitle: "Play this one"
+                    actionTitle: "Play"
                 ) {
                     store.launchAdventure(primary)
                     store.activeTab = .play
                 }
 
-                ForEach(store.alternateAdventureChoices) { adventure in
-                    KidsSelectableCard(
-                        title: adventure.title,
-                        subtitle: "\(adventure.durationMinutes) minutes • \(adventure.goal)",
-                        systemImage: adventure.systemImage,
-                        tint: adventure.theme.tint,
-                        isSelected: store.featuredAdventureID == adventure.id
-                    ) {
-                        store.launchAdventure(adventure)
-                        store.activeTab = .play
-                    }
+                Button("See more choices") {
+                    store.activeTab = .play
                 }
-
-                if store.adventures.count > 3 {
-                    Button("Show 3 different choices") {
-                        store.cycleAdventureChoices()
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(.kidsOcean)
-                }
+                .buttonStyle(.bordered)
+                .tint(.kidsOcean)
             }
         }
     }
@@ -141,39 +124,6 @@ struct KidsHomeView: View {
                 Text("Later you can start a new short screen plan.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-            }
-        }
-    }
-
-    private var progressSection: some View {
-        KidsPanel(
-            title: "Your stars",
-            subtitle: store.nextBadge == nil ? "Every badge is open." : "You are growing your next badge."
-        ) {
-            VStack(spacing: 14) {
-                HStack(spacing: 12) {
-                    KidsMetricBubble(
-                        value: "\(store.earnedStars)",
-                        title: "Stars",
-                        systemImage: "star.fill",
-                        tint: .kidsSun
-                    )
-
-                    KidsMetricBubble(
-                        value: "\(store.streakDays)",
-                        title: "Streak",
-                        systemImage: "flame.fill",
-                        tint: .kidsCoral
-                    )
-                }
-
-                if let nextBadge = store.nextBadge {
-                    KidsProgressStrip(progress: store.progressToNextBadge, tint: .kidsCoral)
-
-                    Text("Next badge: \(nextBadge.title)")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.kidsInk)
-                }
             }
         }
     }
