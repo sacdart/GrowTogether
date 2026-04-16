@@ -26,15 +26,15 @@ struct KidsOnboardingView: View {
 
     private var heroCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Grow Together Kids")
+            Text("Make your kid space")
                 .font(.system(size: 34, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
 
-            Text("A playful child-side app that works on its own today and can pair with a parent account later.")
+            Text("Pick a name, an age, and one helper buddy.")
                 .font(.headline)
                 .foregroundStyle(.white.opacity(0.94))
 
-            Text("For this demo build, your child can jump straight in with a local profile, stars, routines, and rewards.")
+            Text("Then the child sees a simple home with short choices, clear endings, and stars.")
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.86))
         }
@@ -46,13 +46,13 @@ struct KidsOnboardingView: View {
 
     private var pairingCard: some View {
         KidsPanel(
-            title: "Parent connection",
-            subtitle: "Optional for the demo"
+            title: "Grown-up helper",
+            subtitle: "Optional"
         ) {
             VStack(alignment: .leading, spacing: 12) {
-                Label("A pair code will be created after setup.", systemImage: "link.badge.plus")
-                Label("The parent app can display the same demo concept later.", systemImage: "person.2.fill")
-                Label("Real account syncing is intentionally skipped in this build.", systemImage: "sparkles.rectangle.stack")
+                Label("A pair code can be shown later.", systemImage: "link.badge.plus")
+                Label("The child app works on its own right away.", systemImage: "figure.child")
+                Label("A grown-up can help with setup and check-ins.", systemImage: "person.2.fill")
             }
             .font(.subheadline.weight(.medium))
             .foregroundStyle(Color.kidsInk)
@@ -61,8 +61,8 @@ struct KidsOnboardingView: View {
 
     private var profileCard: some View {
         KidsPanel(
-            title: "Make your kid space",
-            subtitle: "Pick a name, age, and helper buddy."
+            title: "Your kid space",
+            subtitle: "Use easy, concrete details."
         ) {
             VStack(alignment: .leading, spacing: 16) {
                 TextField("Kid name", text: $name)
@@ -112,7 +112,7 @@ struct KidsOnboardingView: View {
         } label: {
             HStack {
                 Image(systemName: "sparkles")
-                Text("Start My Demo App")
+                Text("Start my kid space")
                     .fontWeight(.semibold)
             }
             .frame(maxWidth: .infinity)

@@ -3,164 +3,204 @@ import SwiftUI
 struct KidsHomeView: View {
     @Environment(KidsAppStore.self) private var store
 
-    private let columns = [GridItem(.adaptive(minimum: 140), spacing: 12)]
-
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    heroCard
+                    welcomeCard
+                    screenTimeSection
 
-                    HStack(spacing: 12) {
-                        KidsMetricBubble(
-                            value: "\(store.earnedStars)",
-                            title: "Stars",
-                            systemImage: "star.fill",
-                            tint: .kidsSun
-                        )
-
-                        KidsMetricBubble(
-                            value: "\(store.streakDays)",
-                            title: "Day streak",
-                            systemImage: "flame.fill",
-                            tint: .kidsCoral
-                        )
-
-                        KidsMetricBubble(
-                            value: "\(store.completedRoutineCount)/\(store.routines.count)",
-                            title: "Routines",
-                            systemImage: "checkmark.circle.fill",
-                            tint: .kidsMint
-                        )
+                    if store.isScreenTimeDone {
+                        afterScreenSection
+                    } else {
+                        pickOneSection
                     }
 
-                    moodSection
-                    adventureSection
-                    parentLinkSection
+                    progressSection
                 }
                 .padding(20)
             }
             .background(Color.kidsPaper.ignoresSafeArea())
-            .navigationTitle("Home")
+            .navigationTitle("Today")
         }
     }
 
-    private var heroCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(greeting)
-                .font(.headline)
-                .foregroundStyle(.white.opacity(0.9))
+    private var welcomeCard: some View {
+        HStack(spacing: 16) {
+            avatarBadge
 
-            Text(store.sparkleMessage)
-                .font(.system(size: 30, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
-
-            if let profile = store.profile {
-                Text("\(profile.name) • Age \(profile.age) • \(profile.avatar.title) buddy")
-                    .font(.subheadline.weight(.semibold))
+            VStack(alignment: .leading, spacing: 8) {
+                Text(greeting)
+                    .font(.headline)
                     .foregroundStyle(.white.opacity(0.92))
+
+                Text(store.profile?.name ?? "Star Kid")
+                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+
+                Text(store.sparkleMessage)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.9))
             }
+
+            Spacer(minLength: 0)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(24)
+        .padding(22)
         .background(LinearGradient.kidsHero)
         .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
     }
 
-    private var moodSection: some View {
-        KidsPanel(
-            title: "How do you feel?",
-            subtitle: "Pick a mood and we will spotlight a matching activity."
-        ) {
-            LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(KidMood.allCases) { mood in
-                    KidsSelectableCard(
-                        title: mood.title,
-                        systemImage: mood.systemImage,
-                        tint: mood.tint,
-                        isSelected: store.selectedMood == mood
-                    ) {
-                        store.selectMood(mood)
-                    }
-                }
-            }
+    private var avatarBadge: some View {
+        let avatar = store.profile?.avatar ?? .fox
+
+        return ZStack {
+            Circle()
+                .fill(Color.white.opacity(0.22))
+                .frame(width: 86, height: 86)
+
+            Image(systemName: avatar.systemImage)
+                .font(.system(size: 34, weight: .bold))
+                .foregroundStyle(.white)
         }
     }
 
-    private var adventureSection: some View {
-        let adventure = store.featuredAdventure
+    private var screenTimeSection: some View {
+        KidsScreenTimeStoryCard(
+            stage: store.screenTimeStage,
+            nowText: store.screenTimeStage.nowText,
+            nextText: nextStepText,
+            laterText: laterStepText,
+            helperButtonTitle: store.isScreenTimeDone ? "Do \(store.transitionRoutine.title)" : nil,
+            helperButtonTint: .kidsMint,
+            helperDone: store.isTransitionRoutineDone,
+            advanceAction: handleStoryAction,
+            helperAction: store.isScreenTimeDone ? { store.completeTransitionRoutine() } : nil
+        )
+    }
 
-        return KidsPanel(
-            title: "Featured adventure",
-            subtitle: adventure.goal
+    private var pickOneSection: some View {
+        KidsPanel(
+            title: "Pick one thing",
+            subtitle: "Only a few clear choices show up at once."
         ) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .top, spacing: 14) {
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .fill(adventure.theme.softFill)
-                        .frame(width: 72, height: 72)
-                        .overlay(
-                            Image(systemName: adventure.systemImage)
-                                .font(.system(size: 30, weight: .bold))
-                                .foregroundStyle(adventure.theme.tint)
-                        )
+            VStack(spacing: 14) {
+                let primary = store.primaryAdventureChoice
 
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(adventure.title)
-                            .font(.headline)
-                            .foregroundStyle(Color.kidsInk)
-
-                        Text(adventure.summary)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-
-                        Text("\(adventure.durationMinutes) minutes • +\(adventure.starReward) stars")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(adventure.theme.tint)
-                    }
-                }
-
-                Button {
-                    store.launchAdventure(adventure)
+                KidsPrimaryChoiceCard(
+                    title: primary.title,
+                    subtitle: primary.summary,
+                    detail: "\(primary.durationMinutes) minutes • +\(primary.starReward) stars",
+                    systemImage: primary.systemImage,
+                    tint: primary.theme.tint,
+                    actionTitle: "Play this one"
+                ) {
+                    store.launchAdventure(primary)
                     store.activeTab = .play
-                } label: {
-                    Text("Open this adventure")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(adventure.theme.tint)
+
+                ForEach(store.alternateAdventureChoices) { adventure in
+                    KidsSelectableCard(
+                        title: adventure.title,
+                        subtitle: "\(adventure.durationMinutes) minutes • \(adventure.goal)",
+                        systemImage: adventure.systemImage,
+                        tint: adventure.theme.tint,
+                        isSelected: store.featuredAdventureID == adventure.id
+                    ) {
+                        store.launchAdventure(adventure)
+                        store.activeTab = .play
+                    }
+                }
+
+                if store.adventures.count > 3 {
+                    Button("Show 3 different choices") {
+                        store.cycleAdventureChoices()
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(.kidsOcean)
+                }
             }
         }
     }
 
-    private var parentLinkSection: some View {
+    private var afterScreenSection: some View {
         KidsPanel(
-            title: "Parent link",
-            subtitle: "This is demo-ready, not fully connected yet."
+            title: "Next real-world thing",
+            subtitle: "One calm step makes the ending easier."
         ) {
-            VStack(alignment: .leading, spacing: 12) {
-                if let profile = store.profile {
-                    HStack {
-                        Label(profile.linkState.title, systemImage: "link")
-                            .font(.headline)
-                            .foregroundStyle(Color.kidsInk)
+            VStack(spacing: 14) {
+                KidsSelectableCard(
+                    title: store.transitionRoutine.title,
+                    subtitle: store.transitionRoutine.summary,
+                    systemImage: store.transitionRoutine.systemImage,
+                    tint: .kidsMint,
+                    isSelected: store.isTransitionRoutineDone
+                ) {
+                    store.completeTransitionRoutine()
+                }
 
-                        Spacer()
+                Text("Later you can start a new short screen plan.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
 
-                        Text(profile.demoPairCode)
-                            .font(.headline.monospaced())
-                            .foregroundStyle(Color.kidsCoral)
-                    }
+    private var progressSection: some View {
+        KidsPanel(
+            title: "Your stars",
+            subtitle: store.nextBadge == nil ? "Every badge is open." : "You are growing your next badge."
+        ) {
+            VStack(spacing: 14) {
+                HStack(spacing: 12) {
+                    KidsMetricBubble(
+                        value: "\(store.earnedStars)",
+                        title: "Stars",
+                        systemImage: "star.fill",
+                        tint: .kidsSun
+                    )
 
-                    Text(store.readyToPairSummary)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text(store.readyToPairSummary)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    KidsMetricBubble(
+                        value: "\(store.streakDays)",
+                        title: "Streak",
+                        systemImage: "flame.fill",
+                        tint: .kidsCoral
+                    )
+                }
+
+                if let nextBadge = store.nextBadge {
+                    KidsProgressStrip(progress: store.progressToNextBadge, tint: .kidsCoral)
+
+                    Text("Next badge: \(nextBadge.title)")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.kidsInk)
                 }
             }
+        }
+    }
+
+    private var nextStepText: String {
+        switch store.screenTimeStage {
+        case .pickOne, .lastOne:
+            store.screenTimeStage.nextText
+        case .allDone:
+            "Do \(store.transitionRoutine.title)."
+        }
+    }
+
+    private var laterStepText: String {
+        switch store.screenTimeStage {
+        case .pickOne, .lastOne:
+            "Then it is time for \(store.transitionRoutine.title)."
+        case .allDone:
+            "Later you can come back for a new short plan."
+        }
+    }
+
+    private func handleStoryAction() {
+        if store.isScreenTimeDone {
+            store.resetScreenTimePlan()
+        } else {
+            store.advanceScreenTimeStage()
         }
     }
 

@@ -1,0 +1,40 @@
+{
+  "source": "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/KidsRoutineView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Routines",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 45
+        }
+      },
+      {
+        "comment": "",
+        "key": "Children can use the app without waiting for an account link.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 34
+        }
+      },
+      {
+        "comment": "",
+        "key": "Parents can later see shared progress through pairing or sign-in.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "The demo already shows routines, streaks, and rewards locally.",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 36
+        }
+      }
+    ]
+  },
+  "version": 1
+}

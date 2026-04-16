@@ -7,12 +7,14 @@ final class KidsAppStore {
     var activeTab: KidsTab = .home
     var profile: KidCompanionProfile?
     var selectedMood: KidMood = .excited
+    var screenTimeStage: KidScreenTimeStage = .pickOne
     var earnedStars = 6
     var streakDays = 3
     var completedRoutineIDs: Set<String> = ["breathing"]
     var unlockedBadgeIDs: Set<String> = ["hello-helper"]
     var featuredAdventureID = "story-forest"
     var sparkleMessage = "Pick one tiny mission and make today shine."
+    var adventureChoiceOffset = 0
 
     let adventures = KidsCatalog.adventures
     let routines = KidsCatalog.routines
@@ -22,6 +24,7 @@ final class KidsAppStore {
         if let savedState = KidsPersistence.load() {
             profile = savedState.profile
             selectedMood = savedState.selectedMood
+            screenTimeStage = savedState.screenTimeStage ?? .pickOne
             earnedStars = savedState.earnedStars
             streakDays = savedState.streakDays
             completedRoutineIDs = savedState.completedRoutineIDs
@@ -35,6 +38,37 @@ final class KidsAppStore {
 
     var featuredAdventure: KidAdventure {
         adventures.first(where: { $0.id == featuredAdventureID }) ?? adventures[0]
+    }
+
+    var transitionRoutine: KidRoutineTask {
+        routines.first(where: { $0.id == "breathing" }) ?? routines[0]
+    }
+
+    var curatedAdventureChoices: [KidAdventure] {
+        let featured = featuredAdventure
+        let alternates = adventures.filter { $0.id != featured.id }
+
+        guard !alternates.isEmpty else { return [featured] }
+
+        let offset = adventureChoiceOffset % alternates.count
+        let rotated = Array(alternates[offset...]) + Array(alternates[..<offset])
+        return [featured] + Array(rotated.prefix(2))
+    }
+
+    var primaryAdventureChoice: KidAdventure {
+        curatedAdventureChoices.first ?? featuredAdventure
+    }
+
+    var alternateAdventureChoices: [KidAdventure] {
+        Array(curatedAdventureChoices.dropFirst())
+    }
+
+    var isScreenTimeDone: Bool {
+        screenTimeStage == .allDone
+    }
+
+    var isTransitionRoutineDone: Bool {
+        completedRoutineIDs.contains(transitionRoutine.id)
     }
 
     var completedRoutineCount: Int {
@@ -75,6 +109,7 @@ final class KidsAppStore {
         )
 
         activeTab = .home
+        screenTimeStage = .pickOne
         sparkleMessage = "Hi, \(finalName)! Your demo world is ready."
         persist()
     }
@@ -88,8 +123,40 @@ final class KidsAppStore {
     func launchAdventure(_ adventure: KidAdventure) {
         featuredAdventureID = adventure.id
         earnedStars += adventure.starReward
-        sparkleMessage = "Adventure time: \(adventure.title) is ready."
+        advanceScreenTimeStageAfterAdventure()
         refreshUnlocks()
+        persist()
+    }
+
+    func chooseAdventure(_ adventure: KidAdventure) {
+        featuredAdventureID = adventure.id
+        activeTab = .play
+        persist()
+    }
+
+    func cycleAdventureChoices() {
+        guard adventures.count > 2 else { return }
+        adventureChoiceOffset = (adventureChoiceOffset + 1) % max(adventures.count - 1, 1)
+    }
+
+    func advanceScreenTimeStage() {
+        screenTimeStage = screenTimeStage.nextStage
+        sparkleMessage = screenTimeStage == .allDone
+            ? "Screen time is all done. Next: \(transitionRoutine.title)."
+            : "You can see the next step now."
+        persist()
+    }
+
+    func resetScreenTimePlan() {
+        screenTimeStage = .pickOne
+        sparkleMessage = "You have a fresh plan: one screen choice, then one last choice."
+        persist()
+    }
+
+    func completeTransitionRoutine() {
+        guard !isTransitionRoutineDone else { return }
+        toggleRoutine(transitionRoutine)
+        sparkleMessage = "Nice job. You moved from screen time to your next calm step."
         persist()
     }
 
@@ -117,12 +184,14 @@ final class KidsAppStore {
         profile = nil
         activeTab = .home
         selectedMood = .excited
+        screenTimeStage = .pickOne
         earnedStars = 6
         streakDays = 3
         completedRoutineIDs = ["breathing"]
         unlockedBadgeIDs = ["hello-helper"]
         featuredAdventureID = "story-forest"
         sparkleMessage = "Pick one tiny mission and make today shine."
+        adventureChoiceOffset = 0
         KidsPersistence.clear()
     }
 
@@ -146,9 +215,23 @@ final class KidsAppStore {
                 completedRoutineIDs: completedRoutineIDs,
                 unlockedBadgeIDs: unlockedBadgeIDs,
                 featuredAdventureID: featuredAdventureID,
-                sparkleMessage: sparkleMessage
+                sparkleMessage: sparkleMessage,
+                screenTimeStage: screenTimeStage
             )
         )
+    }
+
+    private func advanceScreenTimeStageAfterAdventure() {
+        switch screenTimeStage {
+        case .pickOne:
+            screenTimeStage = .lastOne
+            sparkleMessage = "Nice choice. Next you get one last screen turn."
+        case .lastOne:
+            screenTimeStage = .allDone
+            sparkleMessage = "That was the last one. Next: \(transitionRoutine.title)."
+        case .allDone:
+            sparkleMessage = "Screen time is all done. Next: \(transitionRoutine.title)."
+        }
     }
 
     private static func makePairCode(from name: String) -> String {

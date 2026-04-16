@@ -112,6 +112,159 @@ struct KidsSelectableCard: View {
     }
 }
 
+struct KidsPrimaryChoiceCard: View {
+    let title: String
+    let subtitle: String
+    let detail: String
+    let systemImage: String
+    let tint: Color
+    let actionTitle: String
+    let action: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .fill(tint.opacity(0.16))
+                .frame(height: 148)
+                .overlay(
+                    VStack(spacing: 12) {
+                        Image(systemName: systemImage)
+                            .font(.system(size: 40, weight: .bold))
+                            .foregroundStyle(tint)
+
+                        Text(title)
+                            .font(.system(size: 26, weight: .bold, design: .rounded))
+                            .foregroundStyle(Color.kidsInk)
+                    }
+                )
+
+            Text(subtitle)
+                .font(.headline)
+                .foregroundStyle(Color.kidsInk)
+
+            Text(detail)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+
+            Button(action: action) {
+                Text(actionTitle)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(tint)
+        }
+        .padding(18)
+        .background(Color.kidsShell)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: .black.opacity(0.05), radius: 14, y: 10)
+    }
+}
+
+struct KidsScreenTimeStoryCard: View {
+    let stage: KidScreenTimeStage
+    let nowText: String
+    let nextText: String
+    let laterText: String
+    let helperButtonTitle: String?
+    let helperButtonTint: Color
+    let helperDone: Bool
+    let advanceAction: () -> Void
+    let helperAction: (() -> Void)?
+
+    private var tint: Color {
+        stage.theme.tint
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 14) {
+                Image(systemName: stage.systemImage)
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 54, height: 54)
+                    .background(tint)
+                    .clipShape(Circle())
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(stage.headline)
+                        .font(.title3.bold())
+                        .foregroundStyle(Color.kidsInk)
+
+                    Text(stage.summary)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            HStack(spacing: 10) {
+                ForEach(Array(KidScreenTimeStage.allCases.enumerated()), id: \.offset) { index, _ in
+                    RoundedRectangle(cornerRadius: 999, style: .continuous)
+                        .fill(index <= stageIndex ? tint : Color.secondary.opacity(0.15))
+                        .frame(height: 10)
+                }
+            }
+
+            VStack(spacing: 12) {
+                KidsStoryStepRow(label: "Now", text: nowText, tint: tint)
+                KidsStoryStepRow(label: "Next", text: nextText, tint: tint.opacity(0.8))
+                KidsStoryStepRow(label: "Later", text: laterText, tint: tint.opacity(0.6))
+            }
+
+            Button(action: advanceAction) {
+                Text(stage.actionTitle)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(tint)
+
+            if let helperAction, let helperButtonTitle {
+                Button(action: helperAction) {
+                    HStack {
+                        Image(systemName: helperDone ? "checkmark.circle.fill" : "sparkles")
+                        Text(helperDone ? "Helper job done" : helperButtonTitle)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(helperButtonTint)
+                .disabled(helperDone)
+            }
+        }
+        .padding(18)
+        .background(Color.kidsShell)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: .black.opacity(0.05), radius: 14, y: 10)
+    }
+
+    private var stageIndex: Int {
+        KidScreenTimeStage.allCases.firstIndex(of: stage) ?? 0
+    }
+}
+
+private struct KidsStoryStepRow: View {
+    let label: String
+    let text: String
+    let tint: Color
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(label)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(tint)
+                .frame(width: 52, alignment: .leading)
+
+            Text(text)
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Color.kidsInk)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(tint.opacity(0.12))
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+    }
+}
+
 struct KidsProgressStrip: View {
     let progress: Double
     let tint: Color

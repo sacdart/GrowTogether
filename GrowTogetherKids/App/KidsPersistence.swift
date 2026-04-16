@@ -9,6 +9,7 @@ struct KidsSavedState: Codable {
     var unlockedBadgeIDs: Set<String>
     var featuredAdventureID: String
     var sparkleMessage: String
+    var screenTimeStage: KidScreenTimeStage?
 }
 
 enum KidsPersistence {

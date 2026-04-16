@@ -28,24 +28,16 @@ private struct KidsAppShellView: View {
     var body: some View {
         TabView(selection: activeTab) {
             KidsHomeView()
-                .tabItem { Label("Home", systemImage: "sparkles") }
+                .tabItem { Label("Today", systemImage: "sun.max.fill") }
                 .tag(KidsTab.home)
 
             KidsAdventureView()
-                .tabItem { Label("Play", systemImage: "gamecontroller.fill") }
+                .tabItem { Label("Play", systemImage: "play.circle.fill") }
                 .tag(KidsTab.play)
 
-            KidsRoutineView()
-                .tabItem { Label("Routines", systemImage: "checklist.checked") }
-                .tag(KidsTab.routines)
-
             KidsRewardsView()
-                .tabItem { Label("Rewards", systemImage: "star.circle.fill") }
+                .tabItem { Label("My Stars", systemImage: "star.circle.fill") }
                 .tag(KidsTab.rewards)
-
-            KidsProfileView()
-                .tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
-                .tag(KidsTab.profile)
         }
         .tint(.kidsCoral)
     }

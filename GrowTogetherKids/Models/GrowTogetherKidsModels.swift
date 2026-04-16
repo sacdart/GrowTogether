@@ -27,6 +27,86 @@ enum ParentLinkState: String, Codable, Sendable {
     }
 }
 
+enum KidScreenTimeStage: String, Codable, CaseIterable, Identifiable, Sendable {
+    case pickOne
+    case lastOne
+    case allDone
+
+    var id: String { rawValue }
+
+    var headline: String {
+        switch self {
+        case .pickOne: "Pick one screen thing"
+        case .lastOne: "This is the last one"
+        case .allDone: "Screen time is all done"
+        }
+    }
+
+    var summary: String {
+        switch self {
+        case .pickOne: "Now you choose one. After that, you get one last screen turn."
+        case .lastOne: "When this one ends, the screen says bye-bye."
+        case .allDone: "Nice job stopping. Now it is time for your next real-world thing."
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .pickOne: "1.circle.fill"
+        case .lastOne: "hand.wave.fill"
+        case .allDone: "checkmark.circle.fill"
+        }
+    }
+
+    var nowText: String {
+        switch self {
+        case .pickOne: "Choose one short adventure."
+        case .lastOne: "Enjoy this last screen choice."
+        case .allDone: "Put the screen away."
+        }
+    }
+
+    var nextText: String {
+        switch self {
+        case .pickOne: "After it ends, you get one last pick."
+        case .lastOne: "After it ends, wave bye-bye to the screen."
+        case .allDone: "Do one calm helper job."
+        }
+    }
+
+    var laterText: String {
+        switch self {
+        case .pickOne: "Then it is time for a helper job."
+        case .lastOne: "Then it is time for a helper job."
+        case .allDone: "Later you can come back for a new plan."
+        }
+    }
+
+    var actionTitle: String {
+        switch self {
+        case .pickOne: "Show next step"
+        case .lastOne: "Show all-done card"
+        case .allDone: "Start a new screen plan"
+        }
+    }
+
+    var nextStage: KidScreenTimeStage {
+        switch self {
+        case .pickOne: .lastOne
+        case .lastOne: .allDone
+        case .allDone: .pickOne
+        }
+    }
+
+    var theme: KidAdventureTheme {
+        switch self {
+        case .pickOne: .ocean
+        case .lastOne: .coral
+        case .allDone: .mint
+        }
+    }
+}
+
 enum KidAvatar: String, CaseIterable, Codable, Identifiable, Sendable {
     case fox
     case panda

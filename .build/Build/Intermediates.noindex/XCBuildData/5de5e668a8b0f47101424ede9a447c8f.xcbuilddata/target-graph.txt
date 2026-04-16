@@ -1,0 +1,2 @@
+Target dependency graph (1 target)
+Target 'GrowTogetherKids' in project 'GrowTogether' (no dependencies)
