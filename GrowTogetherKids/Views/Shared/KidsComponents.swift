@@ -1,5 +1,194 @@
 import SwiftUI
 
+struct KidsPlayroomBackground: View {
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                LinearGradient.kidsBackdrop
+
+                Circle()
+                    .fill(Color.kidsCloud.opacity(0.74))
+                    .frame(width: proxy.size.width * 0.58, height: proxy.size.width * 0.58)
+                    .offset(x: -proxy.size.width * 0.28, y: -proxy.size.height * 0.30)
+
+                Circle()
+                    .fill(Color.kidsSun.opacity(0.22))
+                    .frame(width: 180, height: 180)
+                    .offset(x: proxy.size.width * 0.34, y: -proxy.size.height * 0.24)
+
+                RoundedRectangle(cornerRadius: 80, style: .continuous)
+                    .fill(Color.kidsMint.opacity(0.18))
+                    .frame(width: proxy.size.width * 0.72, height: 132)
+                    .rotationEffect(.degrees(-10))
+                    .offset(x: proxy.size.width * 0.22, y: proxy.size.height * 0.34)
+
+                RoundedRectangle(cornerRadius: 80, style: .continuous)
+                    .fill(Color.kidsPlum.opacity(0.14))
+                    .frame(width: proxy.size.width * 0.64, height: 110)
+                    .rotationEffect(.degrees(12))
+                    .offset(x: -proxy.size.width * 0.24, y: proxy.size.height * 0.39)
+
+                KidsCloudPuff(tint: Color.kidsCloud.opacity(0.78))
+                    .frame(width: 142, height: 74)
+                    .offset(x: proxy.size.width * 0.28, y: -proxy.size.height * 0.29)
+
+                KidsCloudPuff(tint: Color.kidsCloud.opacity(0.72))
+                    .frame(width: 118, height: 62)
+                    .offset(x: -proxy.size.width * 0.18, y: -proxy.size.height * 0.18)
+
+                Image(systemName: "sparkles")
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(Color.kidsSun.opacity(0.8))
+                    .offset(x: proxy.size.width * 0.18, y: -proxy.size.height * 0.10)
+
+                Image(systemName: "star.fill")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundStyle(Color.kidsCoral.opacity(0.42))
+                    .offset(x: -proxy.size.width * 0.30, y: proxy.size.height * 0.06)
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+struct KidsCloudPuff: View {
+    let tint: Color
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            RoundedRectangle(cornerRadius: 40, style: .continuous)
+                .fill(tint)
+                .frame(height: 26)
+                .offset(y: 10)
+
+            HStack(spacing: -18) {
+                Circle()
+                    .fill(tint)
+                    .frame(width: 38, height: 38)
+
+                Circle()
+                    .fill(tint)
+                    .frame(width: 54, height: 54)
+
+                Circle()
+                    .fill(tint)
+                    .frame(width: 40, height: 40)
+            }
+        }
+    }
+}
+
+struct KidsStickerButtonStyle: ButtonStyle {
+    let tint: Color
+    var foreground: Color = .white
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 18, weight: .black, design: .rounded))
+            .foregroundStyle(foreground)
+            .padding(.vertical, 12)
+            .padding(.horizontal, 18)
+            .background {
+                ZStack {
+                    Capsule()
+                        .fill(Color.kidsOutline.opacity(0.24))
+                        .offset(y: configuration.isPressed ? 2 : 6)
+
+                    Capsule()
+                        .fill(tint)
+                }
+            }
+            .overlay {
+                Capsule()
+                    .stroke(Color.kidsOutline, lineWidth: 3)
+            }
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .offset(y: configuration.isPressed ? 2 : 0)
+            .animation(.spring(response: 0.22, dampingFraction: 0.75), value: configuration.isPressed)
+    }
+}
+
+struct KidsOutlineButtonStyle: ButtonStyle {
+    let tint: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 17, weight: .bold, design: .rounded))
+            .foregroundStyle(tint)
+            .padding(.vertical, 11)
+            .padding(.horizontal, 18)
+            .background {
+                ZStack {
+                    Capsule()
+                        .fill(tint.opacity(0.18))
+                        .offset(y: configuration.isPressed ? 2 : 6)
+
+                    Capsule()
+                        .fill(Color.kidsShell)
+                }
+            }
+            .overlay {
+                Capsule()
+                    .stroke(Color.kidsOutline, lineWidth: 3)
+            }
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .offset(y: configuration.isPressed ? 2 : 0)
+            .animation(.spring(response: 0.22, dampingFraction: 0.75), value: configuration.isPressed)
+    }
+}
+
+private struct KidsStickerCardModifier: ViewModifier {
+    let fill: Color
+    let accent: Color
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 30, style: .continuous)
+
+        content
+            .padding(18)
+            .background {
+                ZStack {
+                    shape
+                        .fill(accent.opacity(0.24))
+                        .offset(y: 8)
+
+                    shape
+                        .fill(fill)
+                }
+            }
+            .overlay {
+                shape
+                    .stroke(Color.kidsOutline, lineWidth: 3)
+            }
+            .overlay(alignment: .topTrailing) {
+                KidsCornerSparkles(accent: accent)
+                    .padding(12)
+            }
+    }
+}
+
+private struct KidsCornerSparkles: View {
+    let accent: Color
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: "sparkles")
+                .font(.system(size: 15, weight: .bold))
+
+            Circle()
+                .fill(accent)
+                .frame(width: 8, height: 8)
+        }
+        .foregroundStyle(accent)
+    }
+}
+
+private extension View {
+    func kidsStickerCard(fill: Color = .kidsShell, accent: Color = .kidsSun) -> some View {
+        modifier(KidsStickerCardModifier(fill: fill, accent: accent))
+    }
+}
+
 struct KidsPanel<Content: View>: View {
     let title: String
     var subtitle: String?
@@ -19,22 +208,19 @@ struct KidsPanel<Content: View>: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title)
-                    .font(.title3.bold())
+                    .font(.system(size: 24, weight: .black, design: .rounded))
                     .foregroundStyle(Color.kidsInk)
 
                 if let subtitle {
                     Text(subtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Color.kidsInk.opacity(0.72))
                 }
             }
 
             content
         }
-        .padding(18)
-        .background(Color.kidsShell)
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: .black.opacity(0.05), radius: 14, y: 10)
+        .kidsStickerCard(fill: Color.kidsShell, accent: .kidsSun)
     }
 }
 
@@ -47,21 +233,23 @@ struct KidsMetricBubble: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Image(systemName: systemImage)
-                .font(.title3.weight(.semibold))
+                .font(.title2.weight(.black))
                 .foregroundStyle(tint)
+                .frame(width: 48, height: 48)
+                .background(Color.kidsCloud.opacity(0.92))
+                .clipShape(Circle())
+                .overlay(Circle().stroke(Color.kidsOutline, lineWidth: 2))
 
             Text(value)
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+                .font(.system(size: 28, weight: .black, design: .rounded))
                 .foregroundStyle(Color.kidsInk)
 
             Text(title)
-                .font(.subheadline.weight(.semibold))
+                .font(.system(size: 15, weight: .bold, design: .rounded))
                 .foregroundStyle(Color.kidsInk)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
-        .background(tint.opacity(0.14))
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .kidsStickerCard(fill: tint.opacity(0.20), accent: tint)
     }
 }
 
@@ -74,39 +262,51 @@ struct KidsSelectableCard: View {
     let action: () -> Void
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+
         Button(action: action) {
             HStack(alignment: .center, spacing: 12) {
                 Image(systemName: systemImage)
-                    .font(.title3.weight(.semibold))
+                    .font(.title3.weight(.black))
                     .foregroundStyle(isSelected ? .white : tint)
-                    .frame(width: 42, height: 42)
-                    .background((isSelected ? Color.white.opacity(0.22) : tint.opacity(0.14)))
+                    .frame(width: 46, height: 46)
+                    .background(isSelected ? Color.white.opacity(0.22) : Color.kidsCloud.opacity(0.92))
                     .clipShape(Circle())
+                    .overlay(Circle().stroke(Color.kidsOutline, lineWidth: 2))
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
-                        .font(.headline)
+                        .font(.system(size: 18, weight: .black, design: .rounded))
                         .foregroundStyle(isSelected ? .white : Color.kidsInk)
 
                     if let subtitle {
                         Text(subtitle)
-                            .font(.caption)
-                            .foregroundStyle(isSelected ? .white.opacity(0.88) : .secondary)
+                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                            .foregroundStyle(isSelected ? .white.opacity(0.88) : Color.kidsInk.opacity(0.68))
                     }
                 }
 
                 Spacer()
 
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title3.weight(.bold))
                     .foregroundStyle(isSelected ? .white : tint)
             }
             .padding(14)
-            .background(isSelected ? tint : Color.kidsShell)
-            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(tint.opacity(isSelected ? 0 : 0.25), lineWidth: 1)
-            )
+            .background {
+                ZStack {
+                    shape
+                        .fill((isSelected ? tint.opacity(0.34) : tint.opacity(0.20)))
+                        .offset(y: 7)
+
+                    shape
+                        .fill(isSelected ? tint : Color.kidsShell)
+                }
+            }
+            .overlay {
+                shape
+                    .stroke(Color.kidsOutline, lineWidth: 3)
+            }
         }
         .buttonStyle(.plain)
     }
@@ -123,43 +323,60 @@ struct KidsPrimaryChoiceCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .fill(tint.opacity(0.16))
-                .frame(height: 132)
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [tint.opacity(0.88), tint.opacity(0.34), .white],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .frame(height: 138)
+                .overlay(alignment: .topTrailing) {
+                    Circle()
+                        .fill(Color.kidsCloud.opacity(0.34))
+                        .frame(width: 74, height: 74)
+                        .offset(x: 14, y: -18)
+                }
+                .overlay(alignment: .bottomLeading) {
+                    KidsCloudPuff(tint: Color.kidsCloud.opacity(0.76))
+                        .frame(width: 92, height: 44)
+                        .offset(x: 8, y: 10)
+                }
                 .overlay(
-                    VStack(spacing: 12) {
+                    VStack(spacing: 10) {
                         Image(systemName: systemImage)
-                            .font(.system(size: 36, weight: .bold))
-                            .foregroundStyle(tint)
+                            .font(.system(size: 38, weight: .black))
+                            .foregroundStyle(Color.kidsInk)
 
                         Text(title)
-                            .font(.system(size: 24, weight: .bold, design: .rounded))
+                            .font(.system(size: 25, weight: .black, design: .rounded))
                             .foregroundStyle(Color.kidsInk)
                             .multilineTextAlignment(.center)
                     }
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 16)
                 )
+                .overlay {
+                    RoundedRectangle(cornerRadius: 28, style: .continuous)
+                        .stroke(Color.kidsOutline, lineWidth: 3)
+                }
 
             Text(subtitle)
-                .font(.headline)
+                .font(.system(size: 19, weight: .black, design: .rounded))
                 .foregroundStyle(Color.kidsInk)
                 .lineLimit(2)
 
             Text(detail)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .font(.system(size: 14, weight: .bold, design: .rounded))
+                .foregroundStyle(Color.kidsInk.opacity(0.70))
 
             Button(action: action) {
                 Text(actionTitle)
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(tint)
+            .buttonStyle(KidsStickerButtonStyle(tint: tint))
         }
-        .padding(18)
-        .background(Color.kidsShell)
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: .black.opacity(0.05), radius: 14, y: 10)
+        .kidsStickerCard(fill: Color.kidsShell, accent: tint)
     }
 }
 
@@ -182,43 +399,47 @@ struct KidsScreenTimeStoryCard: View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 14) {
                 Image(systemName: stage.systemImage)
-                    .font(.title2.weight(.bold))
+                    .font(.system(size: 22, weight: .black))
                     .foregroundStyle(.white)
-                    .frame(width: 54, height: 54)
+                    .frame(width: 58, height: 58)
                     .background(tint)
                     .clipShape(Circle())
+                    .overlay(Circle().stroke(Color.kidsOutline, lineWidth: 3))
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(stage.headline)
-                        .font(.title3.bold())
+                        .font(.system(size: 23, weight: .black, design: .rounded))
                         .foregroundStyle(Color.kidsInk)
 
                     Text(stage.summary)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .foregroundStyle(Color.kidsInk.opacity(0.72))
                 }
             }
 
             HStack(spacing: 10) {
                 ForEach(Array(KidScreenTimeStage.allCases.enumerated()), id: \.offset) { index, _ in
-                    RoundedRectangle(cornerRadius: 999, style: .continuous)
-                        .fill(index <= stageIndex ? tint : Color.secondary.opacity(0.15))
-                        .frame(height: 10)
+                    Capsule()
+                        .fill(index <= stageIndex ? tint : Color.kidsCloud.opacity(0.70))
+                        .overlay {
+                            Capsule()
+                                .stroke(Color.kidsOutline, lineWidth: 2)
+                        }
+                        .frame(height: 12)
                 }
             }
 
             VStack(spacing: 12) {
                 KidsStoryStepRow(label: "Now", text: nowText, tint: tint)
-                KidsStoryStepRow(label: "Next", text: nextText, tint: tint.opacity(0.8))
-                KidsStoryStepRow(label: "Later", text: laterText, tint: tint.opacity(0.6))
+                KidsStoryStepRow(label: "Next", text: nextText, tint: tint.opacity(0.82))
+                KidsStoryStepRow(label: "Later", text: laterText, tint: tint.opacity(0.64))
             }
 
             Button(action: advanceAction) {
                 Text(stage.actionTitle)
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(tint)
+            .buttonStyle(KidsStickerButtonStyle(tint: tint))
 
             if let helperAction, let helperButtonTitle {
                 Button(action: helperAction) {
@@ -228,15 +449,11 @@ struct KidsScreenTimeStoryCard: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .tint(helperButtonTint)
+                .buttonStyle(KidsOutlineButtonStyle(tint: helperButtonTint))
                 .disabled(helperDone)
             }
         }
-        .padding(18)
-        .background(Color.kidsShell)
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: .black.opacity(0.05), radius: 14, y: 10)
+        .kidsStickerCard(fill: Color.kidsShell, accent: tint)
     }
 
     private var stageIndex: Int {
@@ -252,18 +469,25 @@ private struct KidsStoryStepRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             Text(label)
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(tint)
-                .frame(width: 52, alignment: .leading)
+                .font(.system(size: 14, weight: .black, design: .rounded))
+                .foregroundStyle(.white)
+                .frame(width: 58, height: 30)
+                .background(tint)
+                .clipShape(Capsule())
+                .overlay(Capsule().stroke(Color.kidsOutline, lineWidth: 2))
 
             Text(text)
-                .font(.subheadline.weight(.medium))
+                .font(.system(size: 15, weight: .bold, design: .rounded))
                 .foregroundStyle(Color.kidsInk)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
-                .background(tint.opacity(0.12))
+                .background(Color.kidsCloud.opacity(0.84))
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .stroke(Color.kidsOutline, lineWidth: 2)
+                )
         }
     }
 }
@@ -275,14 +499,16 @@ struct KidsProgressStrip: View {
     var body: some View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .fill(Color.secondary.opacity(0.12))
+                Capsule()
+                    .fill(Color.kidsCloud.opacity(0.84))
+                    .overlay(Capsule().stroke(Color.kidsOutline, lineWidth: 2))
 
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                Capsule()
                     .fill(tint)
+                    .overlay(Capsule().stroke(Color.kidsOutline, lineWidth: 2))
                     .frame(width: proxy.size.width * progress)
             }
         }
-        .frame(height: 12)
+        .frame(height: 16)
     }
 }

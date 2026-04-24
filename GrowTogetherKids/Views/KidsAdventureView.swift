@@ -17,7 +17,7 @@ struct KidsAdventureView: View {
                 }
                 .padding(20)
             }
-            .background(Color.kidsPaper.ignoresSafeArea())
+            .background(KidsPlayroomBackground())
             .navigationTitle("Play")
         }
     }
@@ -62,8 +62,7 @@ struct KidsAdventureView: View {
                     Button("Show 2 new choices") {
                         store.cycleAdventureChoices()
                     }
-                    .buttonStyle(.bordered)
-                    .tint(.kidsOcean)
+                    .buttonStyle(KidsOutlineButtonStyle(tint: .kidsOcean))
                 }
             }
         }
@@ -88,8 +87,7 @@ struct KidsAdventureView: View {
                 Button("Start a new screen plan") {
                     store.resetScreenTimePlan()
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.kidsCoral)
+                .buttonStyle(KidsStickerButtonStyle(tint: .kidsCoral))
             }
         }
     }

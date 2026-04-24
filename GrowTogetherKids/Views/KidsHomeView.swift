@@ -18,7 +18,7 @@ struct KidsHomeView: View {
                 }
                 .padding(20)
             }
-            .background(Color.kidsPaper.ignoresSafeArea())
+            .background(KidsPlayroomBackground())
             .navigationTitle("Today")
         }
     }
@@ -44,8 +44,30 @@ struct KidsHomeView: View {
             Spacer(minLength: 0)
         }
         .padding(22)
-        .background(LinearGradient.kidsHero)
+        .background {
+            ZStack {
+                LinearGradient.kidsHero
+
+                Circle()
+                    .fill(Color.kidsCloud.opacity(0.18))
+                    .frame(width: 120, height: 120)
+                    .offset(x: -90, y: -38)
+
+                KidsCloudPuff(tint: Color.kidsCloud.opacity(0.78))
+                    .frame(width: 96, height: 48)
+                    .offset(x: 118, y: 34)
+
+                Image(systemName: "sparkles")
+                    .font(.system(size: 28, weight: .black))
+                    .foregroundStyle(Color.kidsCloud.opacity(0.82))
+                    .offset(x: 122, y: -42)
+            }
+        }
         .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 32, style: .continuous)
+                .stroke(Color.kidsOutline, lineWidth: 3)
+        }
     }
 
     private var avatarBadge: some View {
@@ -60,6 +82,10 @@ struct KidsHomeView: View {
                 .font(.system(size: 34, weight: .bold))
                 .foregroundStyle(.white)
         }
+        .overlay(
+            Circle()
+                .stroke(Color.kidsOutline, lineWidth: 3)
+        )
     }
 
     private var screenTimeSection: some View {
@@ -99,8 +125,7 @@ struct KidsHomeView: View {
                 Button("See more choices") {
                     store.activeTab = .play
                 }
-                .buttonStyle(.bordered)
-                .tint(.kidsOcean)
+                .buttonStyle(KidsOutlineButtonStyle(tint: .kidsOcean))
             }
         }
     }

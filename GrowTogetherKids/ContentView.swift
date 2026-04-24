@@ -39,6 +39,8 @@ private struct KidsAppShellView: View {
                 .tabItem { Label("My Stars", systemImage: "star.circle.fill") }
                 .tag(KidsTab.rewards)
         }
-        .tint(.kidsCoral)
+        .tint(.kidsPlum)
+        .toolbarBackground(Color.kidsShell, for: .tabBar)
+        .toolbarBackground(.visible, for: .tabBar)
     }
 }

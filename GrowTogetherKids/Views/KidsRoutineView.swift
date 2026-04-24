@@ -41,7 +41,7 @@ struct KidsRoutineView: View {
                 }
                 .padding(20)
             }
-            .background(Color.kidsPaper.ignoresSafeArea())
+            .background(KidsPlayroomBackground())
             .navigationTitle("Routines")
         }
     }

@@ -1,21 +1,34 @@
 import SwiftUI
 
 extension Color {
-    static let kidsCoral = Color(red: 0.96, green: 0.43, blue: 0.41)
-    static let kidsSun = Color(red: 0.98, green: 0.80, blue: 0.35)
-    static let kidsMint = Color(red: 0.46, green: 0.82, blue: 0.71)
-    static let kidsOcean = Color(red: 0.38, green: 0.71, blue: 0.95)
-    static let kidsPlum = Color(red: 0.61, green: 0.49, blue: 0.87)
-    static let kidsInk = Color(red: 0.14, green: 0.16, blue: 0.25)
-    static let kidsPaper = Color(red: 0.98, green: 0.96, blue: 0.91)
-    static let kidsShell = Color.white
+    static let kidsCoral = Color(red: 0.99, green: 0.47, blue: 0.55)
+    static let kidsSun = Color(red: 1.00, green: 0.84, blue: 0.37)
+    static let kidsMint = Color(red: 0.44, green: 0.87, blue: 0.73)
+    static let kidsOcean = Color(red: 0.39, green: 0.77, blue: 0.98)
+    static let kidsPlum = Color(red: 0.70, green: 0.55, blue: 0.99)
+    static let kidsInk = Color(red: 0.17, green: 0.19, blue: 0.34)
+    static let kidsOutline = Color(red: 0.24, green: 0.22, blue: 0.47)
+    static let kidsShadow = Color(red: 0.34, green: 0.24, blue: 0.58)
+    static let kidsPaper = Color(red: 0.92, green: 0.97, blue: 1.00)
+    static let kidsShell = Color(red: 1.00, green: 0.99, blue: 0.96)
+    static let kidsCloud = Color.white
 }
 
 extension LinearGradient {
     static let kidsHero = LinearGradient(
-        colors: [.kidsCoral, .kidsSun, .kidsOcean],
+        colors: [.kidsPlum, .kidsCoral, .kidsSun],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
+    )
+
+    static let kidsBackdrop = LinearGradient(
+        colors: [
+            Color(red: 0.82, green: 0.93, blue: 1.00),
+            Color(red: 0.98, green: 0.92, blue: 0.98),
+            Color(red: 1.00, green: 0.97, blue: 0.88)
+        ],
+        startPoint: .top,
+        endPoint: .bottom
     )
 }
 

@@ -15,7 +15,7 @@
         "key": "See more choices",
         "location": {
           "startingColumn": 24,
-          "startingLine": 99
+          "startingLine": 125
         }
       },
       {
@@ -23,7 +23,7 @@
         "key": "Later you can start a new short screen plan.",
         "location": {
           "startingColumn": 22,
-          "startingLine": 124
+          "startingLine": 149
         }
       }
     ]

@@ -49,12 +49,12 @@ struct KidsProfileView: View {
                             Text("Reset child demo app")
                                 .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(KidsOutlineButtonStyle(tint: .kidsCoral))
                     }
                 }
                 .padding(20)
             }
-            .background(Color.kidsPaper.ignoresSafeArea())
+            .background(KidsPlayroomBackground())
             .navigationTitle("Profile")
         }
     }
@@ -71,6 +71,10 @@ struct KidsProfileView: View {
                     .frame(width: 72, height: 72)
                     .background(profile.avatar.tint)
                     .clipShape(Circle())
+                    .overlay(
+                        Circle()
+                            .stroke(Color.kidsOutline, lineWidth: 3)
+                    )
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text("\(profile.avatar.title) buddy")

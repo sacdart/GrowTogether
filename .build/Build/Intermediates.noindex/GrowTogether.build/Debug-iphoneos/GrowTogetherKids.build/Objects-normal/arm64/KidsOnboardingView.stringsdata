@@ -31,7 +31,7 @@
         "key": "Kid name",
         "location": {
           "startingColumn": 27,
-          "startingLine": 52
+          "startingLine": 74
         }
       },
       {
@@ -39,7 +39,7 @@
         "key": "Adjust age",
         "location": {
           "startingColumn": 29,
-          "startingLine": 67
+          "startingLine": 97
         }
       },
       {
@@ -47,7 +47,7 @@
         "key": "Age",
         "location": {
           "startingColumn": 30,
-          "startingLine": 57
+          "startingLine": 87
         }
       },
       {
@@ -55,7 +55,7 @@
         "key": "%lld",
         "location": {
           "startingColumn": 30,
-          "startingLine": 62
+          "startingLine": 92
         }
       },
       {
@@ -63,7 +63,7 @@
         "key": "Choose a buddy",
         "location": {
           "startingColumn": 26,
-          "startingLine": 72
+          "startingLine": 110
         }
       },
       {
@@ -71,7 +71,7 @@
         "key": "Start my kid space",
         "location": {
           "startingColumn": 22,
-          "startingLine": 99
+          "startingLine": 137
         }
       }
     ]

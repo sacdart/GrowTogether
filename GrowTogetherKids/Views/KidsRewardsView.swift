@@ -15,7 +15,7 @@ struct KidsRewardsView: View {
                 }
                 .padding(20)
             }
-            .background(Color.kidsPaper.ignoresSafeArea())
+            .background(KidsPlayroomBackground())
             .navigationTitle("My Stars")
         }
     }
@@ -53,32 +53,45 @@ struct KidsRewardsView: View {
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(store.badges) { badge in
                     let unlocked = store.isUnlocked(badge)
+                    let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
 
                     VStack(alignment: .leading, spacing: 12) {
                         Image(systemName: badge.systemImage)
                             .font(.title)
                             .foregroundStyle(unlocked ? Color.kidsSun : Color.secondary)
+                            .frame(width: 50, height: 50)
+                            .background(Color.kidsCloud.opacity(0.9))
+                            .clipShape(Circle())
+                            .overlay(Circle().stroke(Color.kidsOutline, lineWidth: 2))
 
                         Text(badge.title)
-                            .font(.headline)
+                            .font(.system(size: 18, weight: .black, design: .rounded))
                             .foregroundStyle(Color.kidsInk)
 
                         Text(badge.summary)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .font(.system(size: 13, weight: .semibold, design: .rounded))
+                            .foregroundStyle(Color.kidsInk.opacity(0.70))
 
                         Text(unlocked ? "Open" : "\(badge.starsRequired) stars")
-                            .font(.caption.weight(.bold))
+                            .font(.system(size: 13, weight: .black, design: .rounded))
                             .foregroundStyle(unlocked ? Color.kidsCoral : Color.secondary)
                     }
                     .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
                     .padding(16)
-                    .background(unlocked ? Color.kidsSun.opacity(0.18) : Color.kidsShell)
-                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 24, style: .continuous)
-                            .stroke(unlocked ? Color.kidsSun.opacity(0.5) : Color.secondary.opacity(0.12), lineWidth: 1)
-                    )
+                    .background {
+                        ZStack {
+                            shape
+                                .fill((unlocked ? Color.kidsSun : Color.kidsOcean).opacity(0.22))
+                                .offset(y: 6)
+
+                            shape
+                                .fill(unlocked ? Color.kidsSun.opacity(0.18) : Color.kidsShell)
+                        }
+                    }
+                    .overlay {
+                        shape
+                            .stroke(Color.kidsOutline, lineWidth: 3)
+                    }
                 }
             }
         }
@@ -113,7 +126,7 @@ struct KidsRewardsView: View {
                     Text("Reset child app")
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(KidsOutlineButtonStyle(tint: .kidsCoral))
             }
         }
     }

@@ -19,7 +19,7 @@ struct KidsOnboardingView: View {
                 }
                 .padding(20)
             }
-            .background(Color.kidsPaper.ignoresSafeArea())
+            .background(KidsPlayroomBackground())
         }
     }
 
@@ -39,8 +39,30 @@ struct KidsOnboardingView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(24)
-        .background(LinearGradient.kidsHero)
+        .background {
+            ZStack {
+                LinearGradient.kidsHero
+
+                Circle()
+                    .fill(Color.kidsCloud.opacity(0.18))
+                    .frame(width: 120, height: 120)
+                    .offset(x: -98, y: -44)
+
+                KidsCloudPuff(tint: Color.kidsCloud.opacity(0.78))
+                    .frame(width: 104, height: 50)
+                    .offset(x: 118, y: 36)
+
+                Image(systemName: "sparkles")
+                    .font(.system(size: 28, weight: .black))
+                    .foregroundStyle(Color.kidsCloud.opacity(0.84))
+                    .offset(x: 118, y: -44)
+            }
+        }
         .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 32, style: .continuous)
+                .stroke(Color.kidsOutline, lineWidth: 3)
+        }
     }
 
     private var profileCard: some View {
@@ -50,7 +72,15 @@ struct KidsOnboardingView: View {
         ) {
             VStack(alignment: .leading, spacing: 16) {
                 TextField("Kid name", text: $name)
-                    .textFieldStyle(.roundedBorder)
+                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
+                    .background(Color.kidsCloud.opacity(0.86))
+                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .stroke(Color.kidsOutline, lineWidth: 2)
+                    )
 
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
@@ -66,6 +96,14 @@ struct KidsOnboardingView: View {
 
                     Stepper("Adjust age", value: $age, in: 4...10)
                         .labelsHidden()
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(Color.kidsCloud.opacity(0.86))
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .stroke(Color.kidsOutline, lineWidth: 2)
+                        )
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
@@ -102,7 +140,6 @@ struct KidsOnboardingView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(.kidsCoral)
+        .buttonStyle(KidsStickerButtonStyle(tint: .kidsCoral))
     }
 }
