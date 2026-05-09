@@ -1,0 +1,149 @@
+{
+  "" : {
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKids-primary.dia",
+    "emit-module-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKids-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKids-primary-emit-module.dia",
+    "pch" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKids-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKids-primary.swiftdeps"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/App/KidsAppStore.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAppStore~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/App/KidsPersistence.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsPersistence~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/ContentView.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/ContentView~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/GrowTogetherKidsApp.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsApp~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Models/GrowTogetherKidsModels.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/GrowTogetherKidsModels~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Style/KidsTheme.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsTheme~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/KidsAdventureView.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsAdventureView~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/KidsHomeView.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsHomeView~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/KidsProfileView.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsProfileView~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/KidsRewardsView.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRewardsView~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/KidsRoutineView.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsRoutineView~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/Onboarding/KidsOnboardingView.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsOnboardingView~partial.swiftmodule"
+  },
+  "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/Shared/KidsComponents.swift" : {
+    "const-values" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents.swiftconstvalues",
+    "dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents.d",
+    "diagnostics" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents.dia",
+    "index-unit-output-path" : "/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents.o",
+    "llvm-bc" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents.bc",
+    "object" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents.o",
+    "swift-dependencies" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents.swiftdeps",
+    "swiftmodule" : "/Users/yuetshanlo/Documents/GrowTogether/.build/Build/Intermediates.noindex/GrowTogether.build/Debug-iphoneos/GrowTogetherKids.build/Objects-normal/arm64/KidsComponents~partial.swiftmodule"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "source": "/Users/yuetshanlo/Documents/GrowTogether/GrowTogetherKids/Views/KidsRewardsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "My Stars",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 19
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld stars",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "You opened every badge in this demo.",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "Next badge: %@",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Open",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld stars",
+        "location": {
+          "startingColumn": 50,
+          "startingLine": 75
+        }
+      },
+      {
+        "comment": "",
+        "key": "A grown-up can use this code later. The child side keeps working on its own today.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "Pair code",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 108
+        }
+      },
+      {
+        "comment": "",
+        "key": "Reset child app",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 126
+        }
+      }
+    ]
+  },
+  "version": 1
+}
